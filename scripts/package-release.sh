@@ -37,9 +37,19 @@ PKG="pagola-pdf-${VERSION}-${OS}-${ARCH}"
 STAGE="$WORK/$PKG"
 mkdir -p "$STAGE" "$ROOT/dist"
 
-blood build --release -o "$STAGE/$BINNAME" pagola.main
+if [ "$OS" = darwin ]; then
+  # Blood's default macOS floor is 15.0; 14.4 is the toolchain floor.
+  # MACOSX_DEPLOYMENT_TARGET only takes effect together with --target.
+  case "$ARCH" in
+    arm64) MACTARGET=macos-arm64 ;;
+    *) MACTARGET=macos-x64 ;;
+  esac
+  MACOSX_DEPLOYMENT_TARGET=14.4 blood build --release --target "$MACTARGET" -o "$STAGE/$BINNAME" pagola.main
+else
+  blood build --release -o "$STAGE/$BINNAME" pagola.main
+fi
 cp "$ROOT/SKILL.md" "$ROOT/README.md" "$ROOT/LICENSE" "$ROOT/CHANGELOG.md" \
-   "$ROOT/SECURITY.md" "$ROOT/VERSION" "$STAGE/"
+   "$ROOT/SECURITY.md" "$ROOT/VERSION" "$ROOT/pagola.py" "$STAGE/"
 cp -R "$ROOT/templates" "$STAGE/templates"
 for extra in examples gallery references brand; do
   if [ -d "$ROOT/$extra" ]; then

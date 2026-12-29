@@ -40,7 +40,7 @@ jobs:
           stage="$RUNNER_TEMP/stage/$pkg"
           mkdir -p "$stage"
           blood build --release -o "$stage/pagola" pagola.main
-          cp -R templates examples gallery references brand SKILL.md README.md LICENSE CHANGELOG.md SECURITY.md VERSION "$stage/"
+          cp -R templates examples gallery references brand SKILL.md README.md LICENSE CHANGELOG.md SECURITY.md VERSION pagola.py "$stage/"
           [ -d video ] && cp -R video "$stage/" || true
           mkdir -p dist
           tar -czf "dist/${pkg}.tar.gz" -C "$RUNNER_TEMP/stage" "$pkg"
@@ -77,7 +77,7 @@ jobs:
           stage="$RUNNER_TEMP/stage/$pkg"
           mkdir -p "$stage"
           blood build --release -o "$stage/pagola" pagola.main
-          cp -R templates examples gallery references brand SKILL.md README.md LICENSE CHANGELOG.md SECURITY.md VERSION "$stage/"
+          cp -R templates examples gallery references brand SKILL.md README.md LICENSE CHANGELOG.md SECURITY.md VERSION pagola.py "$stage/"
           [ -d video ] && cp -R video "$stage/" || true
           mkdir -p dist
           tar -czf "dist/${pkg}.tar.gz" -C "$RUNNER_TEMP/stage" "$pkg"
@@ -120,7 +120,7 @@ jobs:
           blood build --release -o (Join-Path $stage 'pagola.exe') pagola.main
           if ($LASTEXITCODE -ne 0) { throw "blood build failed: $LASTEXITCODE" }
           foreach ($d in 'templates','examples','gallery','references','brand') { Copy-Item $d (Join-Path $stage $d) -Recurse }
-          foreach ($f in 'SKILL.md','README.md','LICENSE','CHANGELOG.md','SECURITY.md','VERSION') { Copy-Item $f (Join-Path $stage $f) }
+          foreach ($f in 'SKILL.md','README.md','LICENSE','CHANGELOG.md','SECURITY.md','VERSION','pagola.py') { Copy-Item $f (Join-Path $stage $f) }
           if (Test-Path video) { Copy-Item video (Join-Path $stage 'video') -Recurse }
           New-Item -ItemType Directory -Force dist | Out-Null
           tar -czf "dist\$pkg.tar.gz" -C $stageRoot $pkg

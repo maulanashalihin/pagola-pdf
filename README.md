@@ -51,7 +51,7 @@ terminal agent):
 
 ```
 Set up Pagola on this machine.
-https://raw.githubusercontent.com/maulanashalihin/pagola-pdf/v0.10.0/SKILL.md
+https://raw.githubusercontent.com/maulanashalihin/pagola-pdf/v0.11.0/SKILL.md
 Follow its Setup section and report back only when `pagola doctor` passes.
 ```
 
@@ -78,7 +78,7 @@ manual and plugin installs:
 - **Claude Code plugin:**
   `/plugin marketplace add maulanashalihin/pagola-pdf` then
   `/plugin install pagola@pagola`
-- **Claude.ai / Claude desktop:** download `pagola-skill-0.10.0.zip` from
+- **Claude.ai / Claude desktop:** download `pagola-skill-0.11.0.zip` from
   the [latest release](https://github.com/maulanashalihin/pagola-pdf/releases/latest)
   and upload it under Customize → Skills.
 - **Manual:** copy `plugins/pagola/skills/pagola` into
@@ -298,8 +298,13 @@ are `pagola.dev` (+ `pagolapdf.com`).
   `Georgia, "Times New Roman", serif`).
 - PDF/A and tagged PDF are engine roadmap items, not v1 promises.
 - Prebuilt binaries exist for macOS arm64, Linux x64/arm64, and Windows
-  x64 only. On other platforms, build `pagola` from source with the
-  Blood toolchain and supply the engine via `BLOOD_BROWSER_BIN`.
+  x64 only, and they are unsigned (no Developer ID/Authenticode yet):
+  browsers may quarantine the macOS build and SmartScreen may warn on
+  Windows, while the agent setup path (curl/tar) is unaffected. Where the
+  native binary will not execute, the tarball's `pagola.py` stdlib-only
+  Python fallback covers `render`/`doctor`/`templates` (not `deck`) as
+  long as the engine binary runs; otherwise build `pagola` from source
+  with the Blood toolchain and supply the engine via `BLOOD_BROWSER_BIN`.
 
 ## Roadmap
 

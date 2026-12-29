@@ -13,9 +13,13 @@ document they want.
 ## Setup (once per machine, executed by the agent)
 
 You execute setup yourself, non-interactively, and report the result. There
-is no installer script and no Python involved: everything is two native
-binaries — `pagola` (this CLI) and the pinned `blood-browser` engine
-(0.1.12) — plus plain-text templates/data. Do the steps with your native
+is no installer script and setup itself needs no Python: the primary path is
+two native binaries — `pagola` (this CLI) and the pinned `blood-browser`
+engine (0.1.12) — plus plain-text templates/data. The release tarball also
+carries `pagola.py`, a stdlib-only Python fallback CLI with the same
+render/doctor/templates/version semantics (no `deck` generator), for
+machines where the native binary will not execute; Troubleshooting says
+when to use it. Do the steps with your native
 shell: bash on macOS/Linux, PowerShell on Windows. Run steps 2–4 in a
 single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
 `$work`/`$payload`/`$share`) do not persist between separate tool calls.
@@ -41,8 +45,8 @@ single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
 
    macOS/Linux (bash):
    ```bash
-   REL=https://github.com/maulanashalihin/pagola-pdf/releases/download/v0.10.0
-   ASSET=pagola-pdf-0.10.0-<platform>.tar.gz   # e.g. darwin-arm64, linux-x64, linux-arm64
+   REL=https://github.com/maulanashalihin/pagola-pdf/releases/download/v0.11.0
+   ASSET=pagola-pdf-0.11.0-<platform>.tar.gz   # e.g. darwin-arm64, linux-x64, linux-arm64
    WORK="$(mktemp -d)"
    curl -fsSL -o "$WORK/$ASSET" "$REL/$ASSET"
    curl -fsSL -o "$WORK/$ASSET.sha256" "$REL/$ASSET.sha256"
@@ -68,9 +72,9 @@ single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
 
    Windows (PowerShell):
    ```powershell
-   $rel = "https://github.com/maulanashalihin/pagola-pdf/releases/download/v0.10.0"
+   $rel = "https://github.com/maulanashalihin/pagola-pdf/releases/download/v0.11.0"
    $work = Join-Path $env:TEMP "pagola-setup"; New-Item -ItemType Directory -Force $work | Out-Null
-   $asset = "pagola-pdf-0.10.0-windows-x64.tar.gz"
+   $asset = "pagola-pdf-0.11.0-windows-x64.tar.gz"
    Invoke-WebRequest "$rel/$asset" -OutFile "$work\$asset"
    Invoke-WebRequest "$rel/$asset.sha256" -OutFile "$work\$asset.sha256"
    $want = ((Get-Content "$work\$asset.sha256") -split '\s+')[0]
@@ -98,6 +102,10 @@ single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
    rm -rf "$SHARE/templates" "$SHARE/examples" "$SHARE/gallery" "$SHARE/references"
    for d in templates examples gallery references; do cp -R "$PAYLOAD/$d" "$SHARE/$d"; done
    cp "$PAYLOAD/SKILL.md" "$SHARE/SKILL.md"
+   cp "$PAYLOAD/pagola.py" "$SHARE/pagola.py"
+   # macOS: strip quarantine if this payload arrived via a browser/manual copy
+   # (the curl path above sets none). Harmless elsewhere.
+   command -v xattr >/dev/null && xattr -d com.apple.quarantine "$BIN/pagola" "$BIN/blood-browser" 2>/dev/null || true
    ```
    If `$BIN` is not on PATH, tell the user and offer the one-line fix for
    their shell rc (`export PATH="$HOME/.local/bin:$PATH"`) — append it only
@@ -111,6 +119,8 @@ single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
    if (-not (Get-Command blood-browser -ErrorAction SilentlyContinue)) { Copy-Item "$work\blood-browser.exe" "$bin\blood-browser.exe" }
    foreach ($d in 'templates','examples','gallery','references') { Remove-Item "$share\$d" -Recurse -Force -ErrorAction SilentlyContinue; Copy-Item "$payload\$d" "$share\$d" -Recurse -Force }
    Copy-Item "$payload\SKILL.md" "$share\SKILL.md" -Force
+   Copy-Item "$payload\pagola.py" "$share\pagola.py" -Force
+   Unblock-File "$bin\pagola.exe", "$bin\blood-browser.exe" -ErrorAction SilentlyContinue
    $p = [Environment]::GetEnvironmentVariable('Path','User')
    if ($p -notlike "*$bin*") { [Environment]::SetEnvironmentVariable('Path', "$p;$bin", 'User') }
    ```
@@ -169,6 +179,7 @@ After setup, paths on disk (Windows: same layout under
 ~/.local/share/pagola/gallery/            page previews + overview.png
 ~/.local/share/pagola/references/         craft, review, engine limits, recipes
 ~/.local/share/pagola/SKILL.md            this guide
+~/.local/share/pagola/pagola.py           Python fallback CLI (only if the native binary will not execute)
 <agent skills dir>/pagola/                registered skill (where detected)
 ```
 
@@ -444,3 +455,23 @@ Full list with verified behaviour in `references/engine-limits.md`. Key ones:
   paddings first; never drop body text below 9.5pt.
 - Total value invisible on a dark/red panel → a more specific rule is
   setting its colour to ink; set it to white explicitly (see `data-viz.md`).
+- `"pagola" Not Opened` / `Apple could not verify "pagola" is free of
+  malware` (macOS dialog, usually after a manual/browser download) → the
+  unsigned binary is quarantined. Do not move it to Trash: re-run Setup
+  (the curl path sets no quarantine), or from a terminal run
+  `xattr -d com.apple.quarantine ~/.local/bin/pagola ~/.local/bin/blood-browser`
+  and retry; `pagola doctor` from the agent's shell is unaffected either way.
+- `pagola` binary will not execute at all (`Exec format error`,
+  `GLIBC_x.xx not found`, killed with 137, or still blocked
+  after de-quarantine — e.g. macOS < 14.4, Intel Mac with no engine build,
+  managed-device policy) → use the Python fallback if `python3 --version`
+  (Windows: `py --version`) works:
+  `python3 ~/.local/share/pagola/pagola.py render <template> --data <data.json> -o <out.pdf>`
+  (same flags; `doctor`/`templates`/`version` also work). The fallback has
+  no `deck` generator — decks need the native binary; say so if asked. It
+  still shells out to the same `blood-browser` engine: if the *engine*
+  binary itself will not execute, stop and report that (no CLI can render).
+- Windows protected your PC / SmartScreen on a manually downloaded copy →
+  verify the SHA-256 first (Setup step 2), then More info → Run anyway.
+  Copies the agent installs via `Invoke-WebRequest` normally carry no
+  Mark-of-the-Web and do not prompt.

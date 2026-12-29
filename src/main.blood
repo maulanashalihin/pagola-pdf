@@ -2,7 +2,7 @@
 /// Native Blood binary: no Python, no shell installer required at runtime.
 namespace pagola
 
-const VERSION: str = "0.10.0"
+const VERSION: str = "0.11.0"
 const PINNED_ENGINE: str = "0.1.12"
 const DEFAULT_MARGIN: str = "16mm 16mm 18mm 16mm"
 

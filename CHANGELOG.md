@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.11.0 — 2026-12-29
+
 - **New `pagola deck` generator (16:9 PDF decks).** Native Blood subcommand
   (`src/deck.blood`) that turns one JSON file into a full slide deck of any
   length — **PDF only**, no PPTX. **18 slide layouts**: cover, section,
@@ -34,6 +36,19 @@
   [--keep-html]`; SKILL/README/document-types/craft/technique docs updated;
   Linux CI smoke-renders the sample deck; `blood test` covers deck build,
   escaping, all chart types and validation errors.
+- **Python fallback CLI (`pagola.py`).** The release tarballs now also carry
+  a stdlib-only Python implementation of `render`/`doctor`/`templates`/
+  `version` (same semantics as the native binary; no `deck`), for machines
+  where the unsigned native binary will not execute (wrong architecture,
+  older macOS/glibc, Gatekeeper/Smart App Control). `SKILL.md` Setup also
+  de-quarantines (`xattr`/`Unblock-File`) the installed binaries, and
+  Troubleshooting documents the Gatekeeper dialog, exec-format/glibc
+  failures, and when to use the fallback. The `blood-browser` engine itself
+  remains a native binary.
+- **macOS deployment floor 14.4.** Release builds set
+  `MACOSX_DEPLOYMENT_TARGET=14.4` with `--target macos-*` (the toolchain
+  default was macOS 15.0; 14.4 is its floor), so the macOS binary runs on
+  Sonoma and later.
 
 ## 0.10.0 — 2026-12-29
 
