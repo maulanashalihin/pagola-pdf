@@ -273,6 +273,56 @@ transparent cut-out illustration, place it on a flat field (cream/ink) and
 put the title above or below. **Animated / video illustration is not for
 print** — pause on a clean frame or use the static still.
 
+## 6. Slide imagery (16:9 decks)
+
+A deck uses the same source order — the user's own images, generated art,
+free stock, public-domain illustration — and the same search workflow as
+§1, but the jobs are landscape slides, not a single cover. Use this shelf
+with [`slides.md`](slides.md), the `pagola deck` playbook.
+
+- **Shot list per deck first.** 2–4 strong images for a normal business
+  deck, or a coherent set of 2–4 for an `image-grid`. Give each image a
+  job: cover mood, human proof (`image-split`), place/product
+  (`image-grid`), emotional close (`image-full`). If an image is only
+  decoration, drop it.
+- **Search landscape.** Add the orientation filter to the stock search:
+  Pexels `?orientation=landscape`, Unsplash `?orientation=landscape`,
+  Pixabay `?orientation=horizontal`, Openverse "Wide". Use
+  `blood-browser links "<search URL>" --json` and keep `/photo/` entries,
+  or `blood-browser screenshot "<search URL>" -o /tmp/search.png --full-page`
+  on script-drawn grids. Inspect the chosen photo page with
+  `blood-browser text "<photo URL>"` for licence and dimensions.
+- **Resolution for 16:9 slides:** at least **2000 px on the long side**
+  (2400×1350 or larger ideal) so full-bleed and half-page crops stay sharp
+  in the PDF. Landscape 3:2 or 16:9 originals crop cleanly; portrait
+  originals can work in `image-split`'s tall half-panel if the subject is
+  centred.
+- **Calm zones for type:**
+  - `cover` + `image-full` — a dark or quiet area on the **left** (cover
+    scrim) or **bottom** (image-full scrim). Titles sit there; avoid busy
+    faces or key objects under the title.
+  - `image-split` — one clear subject in a vertical half; tune `focus`
+    (`"center 40%"`, `"center 30%"`) after rendering.
+  - `image-grid` — 2–4 images with similar light, palette and treatment;
+    crop all to the same box, keep captions short.
+- **Download and store** beside the deck JSON:
+  `assets/hero.jpg`, `assets/split-warehouse.jpg`, … and a
+  `SOURCES.md` with site, photo page URL, photo id, photographer and
+  licence. Pexels/Unsplash photos are free without attribution; still
+  record the source. CC BY or other licences need a printed credit or
+  should be skipped.
+- **Do not use** watermarked previews, brand logos, celebrities, or a
+  recognisable stock person as a named real employee/officer. Stock photos
+  are illustrative — say so in the caption/note or delivery message.
+- **In the deck JSON** point `image` / `images[].src` at those relative
+  files (`"image": "assets/hero.jpg"`) and steer the crop with `focus`.
+  The generated deck uses `background-size: cover`; check the crop in the
+  rendered PDF, never by URL alone.
+
+Charts, flowcharts, matrices and Gantt diagrams are drawn by `pagola deck`
+as inline SVG from numbers — they need **no stock images**. Do not put a
+stock photo behind a chart to fill space.
+
 ## Art rules (all sources)
 
 - 2:3 portrait for covers; for posters match the layout crop (portrait or

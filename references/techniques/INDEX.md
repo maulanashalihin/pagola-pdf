@@ -22,6 +22,7 @@ options, not defaults.
 | letter | Classic ink letterhead | Reference/date row, serif body, signature block |
 | resume | 34pt Georgia name + italic headline | Two-column hairline layout, hanging bullets |
 | slides | Six narrative layouts (cover, statement, chart, compare, quote, close) | Serif display + Helvetica data, flat ink/oxblood/paper |
+| pagola deck | Varied role-per-slide deck with photo slides, SVG charts and diagrams (`slides.md`) | Serif display + Helvetica data, paper/ink + one accent |
 | book | Title Zone art cover + quiet prose interior | Epigraph, raised initial, indented justified prose, running heads |
 | certificate | Left-aligned letterpress + guilloche + monogram seal | Hairline rules, signature stacks |
 | menu | Bistro serif masthead + hairline section rules | Italic descriptions, ink prices, quiet footer |
@@ -56,6 +57,7 @@ options, not defaults.
 | Book interior playbook + novel front/body templates | [../book-interior.md](../book-interior.md) | Any book interior |
 | Poster playbook: 4 art-led A3 layouts + shared media shelf | [../poster.md](../poster.md) | Any event poster |
 | Infographic playbook: 4 data-led A4 layouts + data rules | [../infographic.md](../infographic.md) | Any data infographic |
+| Slide-deck playbook + 18 layouts, 7 chart types, 5 diagrams, media workflow | [../slides.md](../slides.md) | Any presentation deck (PDF 16:9) — use `pagola deck` |
 
 ## Rules that apply to every recipe
 

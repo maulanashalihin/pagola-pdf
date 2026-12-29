@@ -55,6 +55,9 @@ jobs:
             "$BIN" render "$t" --data "examples/$t.json" -o "$RUNNER_TEMP/$t.pdf"
             head -c 4 "$RUNNER_TEMP/$t.pdf" | grep -q '%PDF' || { echo "$t: not a PDF"; exit 1; }
           done
+          "$BIN" deck examples/deck.json -o "$RUNNER_TEMP/deck.pdf" --keep-html "$RUNNER_TEMP/deck.html"
+          head -c 4 "$RUNNER_TEMP/deck.pdf" | grep -q '%PDF' || { echo "deck: not a PDF"; exit 1; }
+          grep -q 's-chart' "$RUNNER_TEMP/deck.html" || { echo "deck: missing chart slides"; exit 1; }
           "$BIN" doctor
 
   windows-smoke:

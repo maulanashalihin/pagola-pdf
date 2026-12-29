@@ -15,7 +15,7 @@ and copy the matching `examples/<name>.json` (installed at
 | `quotation` | A4 | 1 | Price quotations / offers before an order | Matching stationery family: scope table, ruled estimated total, numbered terms, signature lines |
 | `letter` | A4 / Letter | 1 | Formal correspondence (letters) | Classic ink letterhead: serif body, reference + date, recipient block, bold "Re:" subject, signature block, attachment line; no decorative colour |
 | `resume` | A4 | 1 | CV / résumé (one page) | Monochrome editorial CV: 34pt Georgia name + italic headline, contact row, profile + experience in main column, hairline-divided education/skills/languages sidebar |
-| `slides` | 16:9 (338.7×190.5mm) | 6 | Narrative business decks (no Pitch style) | Six different layouts per deck: dark cover, serif statement + metric ledger, horizontal bar chart, comparison table, full-bleed pull quote, dark closing priorities |
+| `slides` | 16:9 (338.7×190.5mm) | 6 | Quick narrative decks with a fixed six-slide arc (no Pitch style) | Six different layouts per deck: dark cover, serif statement + metric ledger, horizontal bar chart, comparison table, full-bleed pull quote, dark closing priorities. For any-length mixed decks — image slides, 7 chart types, flowcharts/diagrams — use `pagola deck` (`references/slides.md`) |
 | `book` | A5 (148×210mm) | 4 | Books / booklets with chapters | Title Zone art cover (`references/book-cover.md`); quiet book interior — calm chapter opener, epigraph, raised ink initial, indented justified prose (`references/book-interior.md`); full books use `references/interiors/01-novel-front.html` + `01-novel-body.html` |
 | `certificate` | A4 landscape (297×210mm) | 1 | Certificates of completion / achievement | Letterpress editorial: left-aligned Georgia composition, guilloche rosette line art, brick-red monogram seal, signature stacks; no frame/double border |
 | `menu` | A4 | 1 | Restaurant / café menu | Bistro editorial: left-aligned serif masthead, section labels in brick accent with hairlines, dish + italic description, prices in ink (no dotted leaders) |
@@ -36,9 +36,12 @@ and copy the matching `examples/<name>.json` (installed at
   notice, adapt `letter` (shorter letterhead, "MEMORANDUM") or `report`.
 - **One-page personal profile** → `resume`. Academic CVs with publications
   can extend `resume` or be written as freeform HTML.
-- **Landscape slides** → `slides`; never stretch an A4 template to 16:9.
-  Keep the varied narrative layouts (cover, statement, chart, compare,
-  quote, close); do not turn every slide into a headline + bullets card.
+- **Landscape slides** → `slides` for the quick fixed six-slide narrative;
+  for a full deck of any length (image-led slides, charts, flowcharts,
+  timelines, matrices, funnels, Gantt) use `pagola deck` — read
+  `slides.md` and start from the sample `deck.json` schema. Never stretch an
+  A4 template to 16:9. Keep varied narrative layouts; do not turn every
+  slide into a headline + bullets card.
 - **Event poster / announcement** → `poster` (art-led, A3; read
   `references/poster.md`). Pick `layout` (`scrim`, `band`, `window`,
   `split`) and real artwork; for a simple A4 flyer, adapt the poster

@@ -10,6 +10,7 @@ const HELP: str = r#"pagola — render HTML templates to PDF via blood-browser
 
 Usage:
   pagola render <template> --data <data.json> -o <out.pdf> [--paper <size>] [--margin <css>] [--engine <path>] [--keep-html <path>]
+  pagola deck <deck.json> -o <out.pdf> [--engine <path>] [--keep-html <path>]
   pagola doctor [--engine <path>]
   pagola templates
   pagola version
@@ -850,7 +851,7 @@ fn template_description(name: str) -> str {
         "financial-report" => "annual/periodic financial report (KPIs, income statement, balance sheet, cash flow) [A4]",
         "invoice" => "invoice with line items and totals [A4]",
         "letter" => "formal letter with letterhead and signature [A4]",
-        "slides" => "presentation deck, 16:9 landscape [338.7x190.5mm]",
+        "slides" => "quick 6-slide narrative deck, 16:9 landscape [338.7x190.5mm]",
         "book" => "book chapter layout with binding margins [A5]",
         "poster" => "event poster, art-led, large format [A3]",
         "infographic" => "data infographic, single page [A4]",
@@ -1096,6 +1097,15 @@ fn run_cli(argv: Vec<str>) -> u64 needs { std.sys.Env, std.sys.Fs, std.sys.Proce
             i = i + 1u64
         }
         return cmd_render(rest)?
+    }
+    if first == "deck" {
+        let rest: Vec<str> = Vec.new()
+        let i: u64 = 1u64
+        while i < argv.len() {
+            rest.push(argv[i].clone())
+            i = i + 1u64
+        }
+        return cmd_deck(rest)?
     }
     if first == "doctor" {
         let engine = "".clone()

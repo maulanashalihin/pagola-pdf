@@ -22,9 +22,9 @@ Chrome, no Node, no Python graph).
 
 Templates and data are plain text; the engine and CLI stay fixed. Every
 substitution is HTML-escaped, missing keys fail loudly with the full list,
-and 14 tested templates plus a craft reference let an agent go from
-description to print-ready pages without starting from a blank page each
-time. How this stacks up against the Python-based generators it replaces —
+and 14 tested templates plus a data-driven `pagola deck` generator and a
+craft reference let an agent go from description to print-ready pages
+without starting from a blank page each time. How this stacks up against the Python-based generators it replaces —
 speed, memory, footprint — is measured under
 [Benchmarks](#benchmarks) below.
 
@@ -95,6 +95,7 @@ pagola render invoice   --data examples/invoice.json   -o invoice.pdf
 pagola render proposal  --data examples/proposal.json  -o proposal.pdf
 pagola render report    --data examples/report.json    -o report.pdf
 pagola render slides    --data examples/slides.json    -o slides.pdf
+pagola deck  examples/deck.json                        -o deck.pdf
 pagola templates        # list installed templates
 pagola doctor           # check engine + smoke render
 pagola version
@@ -119,6 +120,33 @@ Missing keys are reported all at once in a single message — complete the
 JSON and render again. Values are printed verbatim, so formatting
 (currency, dates, decimals) is written in the JSON data.
 
+### Full slide decks (`pagola deck`)
+
+For a mixed deck of any length — cover, statement, KPI strip, image-led
+slides, charts, tables, flowcharts, timelines, matrices, funnels, Gantt
+roadmaps, quote, closing — write one JSON file and run `pagola deck`:
+
+```bash
+pagola deck examples/deck.json -o deck.pdf
+```
+
+- **18 slide layouts** with photo slots (`image-split`, `image-grid`,
+  `image-full`), image sourcing guidance from Pexels/Unsplash/Pixabay via
+  the included `blood-browser`, and optional `theme` colours.
+- **7 chart types** drawn as static inline SVG with zero-baseline geometry
+  computed from numeric data: `column`, `bar`, `line`, `area`, `donut`,
+  `stacked` (100%), `waterfall` (with `total_indices`).
+- **5 diagram types**: `flow` (flowchart), `timeline`, `matrix` (2×2),
+  `funnel`, `gantt`.
+- **PDF 16:9 only** — no PowerPoint/PPTX, no animation or video; all JSON
+  text is HTML-escaped and invalid data fails before rendering.
+
+See the 21-slide sample [`examples/deck.pdf`](examples/deck.pdf) (source
+[`examples/deck.json`](examples/deck.json)), the visual shelf
+[`references/slides/sheet-1.jpg`](references/slides/sheet-1.jpg), and the
+playbook [`references/slides.md`](references/slides.md) for the schema,
+media workflow, limits and QA rubric.
+
 ## Built-in templates
 
 Template names link to their rendered preview; every template also ships a
@@ -133,7 +161,7 @@ JSON example in [`examples/`](examples/INDEX.md).
 | [`quotation`](gallery/quotation.png) | A4 | Quotation: matching stationery, scope lines, ruled total, terms, acceptance lines |
 | [`letter`](gallery/letter.png) | A4 / Letter | Formal letter: ink-only letterhead, reference/date, serif body, signature block |
 | [`resume`](gallery/resume.png) | A4 | Monochrome editorial CV: Georgia name, profile + experience, hairline sidebar |
-| [`slides`](gallery/slides.png) | 16:9 | Narrative deck: six different layouts — cover, statement, chart, table, quote, priorities |
+| [`slides`](gallery/slides.png) | 16:9 | Narrative deck template: six different layouts — cover, statement, chart, table, quote, priorities. For any-length mixed decks with photos and diagrams, use `pagola deck` above |
 | [`book`](gallery/book.png) | A5 | Book: art-led Title Zone cover, quiet prose interior with epigraphs and indented paragraphs |
 | [`certificate`](gallery/certificate.png) | A4 landscape | Certificate: letterpress composition, guilloche rosette, monogram seal, signatures |
 | [`menu`](gallery/menu.png) | A4 | Bistro menu: serif masthead, hairline sections, italic descriptions, ink prices |

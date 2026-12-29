@@ -198,7 +198,7 @@ When working from the skill folder before setup, read `references/`,
    | `quotation` | A4 | Price quotations: matching stationery, scope table, ruled total, numbered terms, two signature blocks |
    | `letter` | A4 / Letter | Formal letters: classic ink letterhead, reference/date, serif body, signature block |
    | `resume` | A4 | One-page CV/résumé: Georgia name, editorial two-column hairline layout, experience + sidebar |
-   | `slides` | 16:9 | Narrative 6-slide deck: dark cover, serif statement + metrics, bar chart, comparison table, pull quote, closing priorities |
+   | `slides` | 16:9 | Quick narrative 6-slide deck: dark cover, serif statement + metrics, bar chart, comparison table, pull quote, closing priorities. For a full mixed deck of any length — image-led slides, data charts, diagrams/flowcharts — use `pagola deck` (see below) |
    | `book` | A5 | Books/booklets: Title Zone art cover + quiet book interior (epigraphs, indented prose, calm chapter openers) |
    | `certificate` | A4 landscape | Certificates: letterpress editorial layout, guilloche rosette, monogram seal, signatures |
    | `menu` | A4 | Restaurant/café menus: bistro serif masthead, hairline section rules, italic descriptions, ink prices |
@@ -206,11 +206,24 @@ When working from the skill folder before setup, read `references/`,
    | `poster` | A3 | Event posters (art-led): 4 layouts via `layout` field (`scrim`, `band`, `window`, `split`) — artwork, oversized title, date/venue/CTA grid, footer |
    | `infographic` | A4 | Data infographics: 4 layouts via `layout` field (`pulse`, `hero`, `bars`, `timeline`) — editorial title, hero stat, proportional bar band, 3-stat ledger, source footer |
 
+   **Full slide decks (`pagola deck`):** when the user wants a rich deck —
+   any number of slides, photo slides, real charts, process flows,
+   timelines, matrices, funnels, Gantt roadmaps — use the deck generator
+   (`pagola deck deck.json -o deck.pdf`, PDF 16:9, no PPTX). Read
+   `references/slides.md` first, look at `references/slides/sheet-1.jpg`,
+   and copy the schema/working data from the sample
+   `examples/deck.json` (installed at `~/.local/share/pagola/examples/deck.json`).
+   Source photos with the workflow in `references/media.md` ("Slide imagery").
+
    If none fits, don't force it: follow the "starting points" guidance below.
 
 2. **Read the references when choices matter** (installed copy paths):
    - `references/document-types.md` — which template when, genre expectations,
      pitfalls.
+   - `references/slides.md` — slide-deck playbook: 18 slide layouts,
+     7 chart types (column/bar/line/area/donut/stacked/waterfall),
+     flowcharts/diagrams (flow, timeline, matrix, funnel, gantt), photo
+     workflow, JSON schema, limits and rubric.
    - `references/craft.md` — art direction and anti-slop rules, per-genre
      expectations, type scales, spacing, tables, charts with numbers.
    - `references/techniques/INDEX.md` (plus `layout.md`, `data-viz.md`,
@@ -243,6 +256,16 @@ When working from the skill folder before setup, read `references/`,
   unusual length): copy the nearest template and edit its copy/CSS freely —
   or write fresh HTML from scratch. `pagola render` accepts any HTML path,
   with or without `--data`.
+- Full decks: read `references/slides.md`; look at
+  `references/slides/sheet-1.jpg` and copy the schema from
+  `examples/deck.json` (installed at
+  `~/.local/share/pagola/examples/deck.json`). `pagola deck` gives you
+  consistent typography, inline SVG charts and diagrams from JSON; source
+  real photos via `references/media.md` ("Slide imagery") — never leave a
+  blank image box or invent figures. Output is PDF 16:9 only (no PPTX, no
+  animation). For a bespoke layout the generator lacks (e.g. an org chart),
+  write a freeform HTML slide and merge it, or adapt the closest deck
+  layout.
 - Book covers: read `references/book-cover.md` before designing one (the
   `book` cover is layout 01). Choose ONE layout by eye from
   `references/covers/sheet-1.jpg` / `sheet-2.jpg`; for image-led layouts
@@ -361,6 +384,10 @@ Choose by document type:
    - `--keep-html <path>` saves the substituted HTML for debugging.
    - `--paper Letter` / `"297mm 210mm"` overrides the template hint.
    - `--engine <path>` overrides the binary; `pagola doctor` checks health.
+   - For full decks: `pagola deck <deck.json> -o <out.pdf>` (also accepts
+     `--keep-html <path>` and `--engine <path>`); a temporary rendered HTML
+     is written beside the deck JSON so relative `assets/…` paths resolve
+     and removed afterwards.
 
 4. **Look-and-fix QA (required before reporting done):**
    - Rasterise every page, e.g. `scripts/preview.sh out.pdf /tmp/preview 110`
@@ -397,6 +424,9 @@ Full list with verified behaviour in `references/engine-limits.md`. Key ones:
 - Re-check page count after content edits: dense A4 pages can spill on
   Letter (18mm shorter) and a single extra line can push a 1-page document
   to 2 pages.
+- **Decks are PDF only:** `pagola deck` produces 16:9 PDF slides; no PPTX,
+  no animations or audio/video. Charts and diagrams are inline SVG computed
+  from numeric JSON; every JSON string is escaped.
 
 ## Troubleshooting
 

@@ -8,6 +8,11 @@
 All data displays are static CSS/SVG and accept values from JSON. Keep one
 accent colour (red or ink) per chart; reserve green/amber for status text.
 
+> Making a 16:9 deck? `pagola deck` already draws column, bar, line, area,
+> donut, 100% stacked and waterfall charts as inline SVG from numeric JSON
+> (plus flow, timeline, matrix, funnel and Gantt diagrams). Use the recipes
+> below for A4 documents or bespoke HTML slides — see `../slides.md`.
+
 ## 1. KPI strip with sparklines (`financial-report`)
 
 ```html

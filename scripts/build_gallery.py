@@ -64,6 +64,12 @@ def render_first_pages():
         pix = page.get_pixmap(dpi=100)
         pix.save(str(GALLERY / f"{name}.png"))
         print(f"gallery/{name}.png  ({len(doc)} pages in example)")
+    # Deck generator preview (not part of the 14-template overview).
+    deck_pdf = EXAMPLES / "deck.pdf"
+    if deck_pdf.exists():
+        doc = fitz.open(str(deck_pdf))
+        doc[0].get_pixmap(dpi=100).save(str(GALLERY / "deck.png"))
+        print(f"gallery/deck.png  ({len(doc)} slides in pagola deck example)")
 
 
 def build_overview():

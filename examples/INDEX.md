@@ -22,6 +22,22 @@ data is fictional; copy a JSON file, replace the values, and render.
 | [poster](../gallery/poster.png) | `poster` | A3 · 1 | Art-led event poster: 4 layouts via `layout` field (scrim, band, window, split); example uses `band` | [poster.json](poster.json) | [poster.pdf](poster.pdf) |
 | [infographic](../gallery/infographic.png) | `infographic` | A4 · 1 | Data infographic: 4 layouts via `layout` field (pulse, hero, bars, timeline); example uses `pulse` | [infographic.json](infographic.json) | [infographic.pdf](infographic.pdf) |
 
+## Deck generator example (`pagola deck`)
+
+The deck generator is not a 15th template — it is the `pagola deck` command
+that builds any-length 16:9 PDF decks from one JSON file (18 slide layouts,
+7 inline-SVG chart types, 5 diagram types, photo slides).
+
+| Preview | Command | Paper · slides | Use when | Data | PDF |
+|---|---|---|---|---|---|
+| [deck](../gallery/deck.png) | `pagola deck` | 16:9 · 21 | Operating review with photo slides, column/line/donut/stacked/waterfall charts, table, flow, funnel, timeline, matrix, Gantt, quote and closing | [deck.json](deck.json) (images in [`assets/deck/`](assets/deck/SOURCES.md)) | [deck.pdf](deck.pdf) |
+
+See [`../references/slides.md`](../references/slides.md) for the playbook,
+schema, limits and QA rubric, and
+[`../references/slides/sheet-1.jpg`](../references/slides/sheet-1.jpg) for
+all 21 slides at a glance. The six-slide `slides` template example is in
+the built-in table above.
+
 ## How examples relate to the templates
 
 - The JSON files are complete, valid inputs for their template — the

@@ -1,0 +1,281 @@
+{
+  "meta": {
+    "title": "Samudra Lintas — 2026 Operating Review",
+    "footer": "PT Samudra Lintas Tbk · Operating review"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "label": "Operating review · FY 2026",
+      "meta": "December 2026",
+      "title": "A network that now turns profit",
+      "subtitle": "How disciplined lanes and denser loads changed the year.",
+      "footer": "PT Samudra Lintas Tbk",
+      "image": "assets/deck/cover-road.jpg",
+      "focus": "center 45%"
+    },
+    {
+      "type": "statement",
+      "title": "Volume grew 18% while cost per tonne fell",
+      "lead": "Denser lanes and a simpler fleet mix carried margin expansion through every quarter — and turned the network from a cost problem into the core of the offer.",
+      "metrics": [
+        { "value": "+18.4%", "label": "Tonnage year on year" },
+        { "value": "21.3%", "label": "EBITDA margin" },
+        { "value": "IDR 412 bn", "label": "Free cash flow" }
+      ],
+      "note": "FY 2026 management accounts. Illustrative figures for the Pagola deck example."
+    },
+    {
+      "type": "kpi",
+      "label": "Scorecard",
+      "title": "Four numbers that explain the year",
+      "lead": "Full-year figures against FY 2025.",
+      "metrics": [
+        { "value": "4.82m", "label": "Tonnes moved", "note": "+18.4% year on year" },
+        { "value": "21.3%", "label": "EBITDA margin", "note": "+3.1 pts versus FY 2025" },
+        { "value": "0.74x", "label": "Net debt / EBITDA", "note": "Down from 1.12x" },
+        { "value": "96.1%", "label": "On-time delivery", "note": "+2.4 pts versus FY 2025" }
+      ],
+      "note": "Illustrative example data."
+    },
+    {
+      "type": "image-split",
+      "label": "Operations",
+      "title": "A smaller team runs a denser network",
+      "lead": "Hub consolidation moved dispatchers closer to the work and removed a third of the handoffs.",
+      "points": [
+        { "title": "One dispatch desk", "text": "Booking, capacity and exception handling now sit in a single team." },
+        { "title": "Fixed cut-off times", "text": "Depots close lanes at 20:00 so overnight runs leave full." },
+        { "title": "Live proof of delivery", "text": "Drivers capture arrival on the spot; customers see it immediately." }
+      ],
+      "image": "assets/deck/split-warehouse.jpg",
+      "focus": "center 36%",
+      "image_side": "left",
+      "credit": "Photo: Tiger Lily / Pexels (illustrative image)."
+    },
+    {
+      "type": "compare",
+      "label": "Network design",
+      "title": "From a patchwork network to a scheduled one",
+      "left": {
+        "label": "FY 2024",
+        "title": "Ad-hoc hub network",
+        "items": [
+          "Four regional hubs, each running its own schedule",
+          "Empty backhauls on one in three trips",
+          "Quotes turned around in 36 hours",
+          "Maintenance spend rising 14% a year"
+        ]
+      },
+      "right": {
+        "label": "FY 2026",
+        "title": "Scheduled corridor network",
+        "items": [
+          "Two consolidated hubs on fixed daily slots",
+          "Backhaul gaps down to one in eight trips",
+          "Quotes returned in under six hours",
+          "Maintenance cost per kilometre down 9%"
+        ]
+      },
+      "verdict": "The network change is now the core of how the company sells itself."
+    },
+    {
+      "type": "chart",
+      "chart_type": "column",
+      "label": "Volume",
+      "title": "Tonnage rose in every quarter of 2026",
+      "lead": "Quarterly tonnes moved, thousands.",
+      "unit": "thousand tonnes",
+      "categories": ["Q1", "Q2", "Q3", "Q4"],
+      "series": [
+        { "name": "Tonnes moved", "values": [1080, 1175, 1255, 1310] }
+      ],
+      "source": "Illustrative data — PT Samudra Lintas FY 2026."
+    },
+    {
+      "type": "chart",
+      "chart_type": "line",
+      "title": "Unit cost fell as the network densified",
+      "lead": "Cost per tonne moved, IDR thousands.",
+      "unit": "IDR thousand per tonne",
+      "categories": ["Q1 2025", "Q2 2025", "Q3 2025", "Q4 2025", "Q1 2026", "Q2 2026", "Q3 2026", "Q4 2026"],
+      "series": [
+        { "name": "Cost per tonne", "values": [196, 193, 191, 188, 181, 176, 172, 168] }
+      ],
+      "source": "Illustrative data — PT Samudra Lintas FY 2026."
+    },
+    {
+      "type": "chart",
+      "chart_type": "donut",
+      "label": "Revenue mix",
+      "title": "Freight still earns most of the revenue",
+      "lead": "Share of FY 2026 revenue by service line, IDR billions.",
+      "categories": ["Contract freight", "Line-haul", "Warehousing", "Last mile"],
+      "series": [
+        { "name": "Revenue share", "values": [2140, 1180, 742, 550] }
+      ],
+      "center_value": "IDR 4.61 tn",
+      "center_label": "FY 2026 revenue",
+      "source": "Illustrative data — PT Samudra Lintas FY 2026."
+    },
+    {
+      "type": "chart",
+      "chart_type": "stacked",
+      "label": "Cost base",
+      "title": "Fuel is a smaller share of cost than three years ago",
+      "lead": "Share of cost of services by input, per cent.",
+      "categories": ["FY 2024", "FY 2025", "FY 2026"],
+      "series": [
+        { "name": "Fuel", "values": [38, 35, 31] },
+        { "name": "Labour", "values": [26, 27, 28] },
+        { "name": "Fleet & maintenance", "values": [24, 24, 25] },
+        { "name": "Other", "values": [12, 14, 16] }
+      ],
+      "source": "Illustrative data — PT Samudra Lintas FY 2026."
+    },
+    {
+      "type": "chart",
+      "chart_type": "waterfall",
+      "label": "Margin bridge",
+      "title": "Denser loads and better pricing added 310 bps",
+      "lead": "EBITDA margin bridge, FY 2025 to FY 2026, percentage points.",
+      "categories": ["FY 2025", "Network density", "Pricing", "Fleet cost", "Fuel", "FY 2026"],
+      "series": [
+        { "name": "EBITDA margin", "values": [18.2, 1.7, 1.2, 0.8, -0.6, 21.3] }
+      ],
+      "total_indices": [1, 6],
+      "source": "Illustrative data — PT Samudra Lintas FY 2026."
+    },
+    {
+      "type": "table",
+      "label": "FY 2026 summary",
+      "title": "Revenue grew faster than cost in every line",
+      "lead": "Selected income statement lines, IDR billions unless stated.",
+      "columns": ["Metric", "FY 2025", "FY 2026", "Change"],
+      "align": ["left", "right", "right", "right"],
+      "highlight_row": 4,
+      "rows": [
+        ["Revenue", "3,860", "4,612", "+19.5%"],
+        ["Cost of services", "2,960", "3,352", "+13.2%"],
+        ["EBITDA", "702", "982", "+39.9%"],
+        ["EBITDA margin", "18.2%", "21.3%", "+3.1 pts"],
+        ["Net profit", "248", "391", "+57.7%"]
+      ],
+      "note": "Illustrative example data."
+    },
+    {
+      "type": "section",
+      "label": "Part two",
+      "number": "02",
+      "title": "How the network runs — and where it goes next",
+      "lead": "The operating model, the commercial funnel, and the 2027 plan."
+    },
+    {
+      "type": "flow",
+      "label": "Operating model",
+      "title": "How a shipment moves through the network",
+      "lead": "Four handoffs, each measured against a daily service standard.",
+      "steps": [
+        { "title": "Book", "text": "A single desk confirms capacity and price in under six hours." },
+        { "title": "Consolidate", "text": "Regional depots build full-truckload lanes on fixed evening cut-offs." },
+        { "title": "Line-haul", "text": "Scheduled overnight runs connect the two hubs on fixed slots." },
+        { "title": "Deliver", "text": "Last-mile partners receive a live slot and capture proof of delivery on arrival." }
+      ]
+    },
+    {
+      "type": "funnel",
+      "label": "Commercial funnel",
+      "title": "Conversion improves from quote to renewal",
+      "lead": "FY 2026 enterprise accounts, count of accounts.",
+      "unit": "accounts",
+      "stages": [
+        { "label": "Quotes issued", "value": 1240 },
+        { "label": "Pilots started", "value": 620 },
+        { "label": "Contracts signed", "value": 310 },
+        { "label": "Renewed for 2027", "value": 272, "accent": true }
+      ],
+      "note": "Illustrative data — enterprise accounts only."
+    },
+    {
+      "type": "timeline",
+      "label": "Milestones",
+      "title": "Three years that reset the company",
+      "milestones": [
+        { "marker": "2024", "title": "Network review", "text": "Board approved a two-hub design and the retirement of 140 older trucks." },
+        { "marker": "2025", "title": "Hub consolidation", "text": "Eastern and western hubs closed; fixed overnight lanes went live in Q3." },
+        { "marker": "2026", "title": "Margin recovery", "text": "EBITDA margin crossed 20% and free cash flow funded the fleet renewal." },
+        { "marker": "2027", "title": "Regional expansion", "text": "Two cross-border corridors planned, subject to partner agreements." }
+      ]
+    },
+    {
+      "type": "matrix",
+      "label": "Priorities",
+      "title": "Where the next phase of effort goes",
+      "lead": "Impact against readiness to execute.",
+      "y_top": "High impact",
+      "y_bottom": "Low impact",
+      "x_left": "Lower readiness",
+      "x_right": "Higher readiness",
+      "quadrants": [
+        { "label": "Bet now", "title": "Cross-border corridors", "items": ["Two lanes with anchor customers", "Partner agreements in Q1"] },
+        { "label": "Fund and scale", "title": "Warehouse automation", "items": ["Pick-and-pack pilot is live", "Roll out to three sites"] },
+        { "label": "Watch", "title": "Cold-chain pilot", "items": ["Demand still fragmented", "Revisit after H2"] },
+        { "label": "Keep running", "title": "Core contract freight", "items": ["Hold service levels", "Protect renewal rates"] }
+      ]
+    },
+    {
+      "type": "gantt",
+      "label": "2027 roadmap",
+      "title": "The plan lands in four scheduled moves",
+      "lead": "Quarterly workstreams; the cross-border pilot is the only new commitment.",
+      "columns": ["Q1", "Q2", "Q3", "Q4"],
+      "rows": [
+        { "name": "Warehouse automation rollout", "start": 1, "span": 3 },
+        { "name": "Cross-border corridor pilot", "start": 2, "span": 2, "accent": true },
+        { "name": "Fleet renewal, phase two", "start": 1, "span": 4 },
+        { "name": "Customer portal release", "start": 3, "span": 2 }
+      ],
+      "note": "Illustrative roadmap."
+    },
+    {
+      "type": "image-grid",
+      "label": "Footprint",
+      "title": "Three places the network runs every day",
+      "lead": "Warehouses, line-haul and port drayage are all operated on the same schedule.",
+      "images": [
+        { "src": "assets/deck/grid-warehouse.jpg", "title": "Consolidation hubs", "text": "Two hubs build full loads on fixed evening cut-offs.", "focus": "center 45%" },
+        { "src": "assets/deck/grid-linehaul.jpg", "title": "Line-haul fleet", "text": "Scheduled overnight runs connect the hubs.", "focus": "center 40%" },
+        { "src": "assets/deck/grid-port.jpg", "title": "Port drayage", "text": "Container moves linked to the same booking desk.", "focus": "center 50%" }
+      ],
+      "note": "Photos: Pexels (see assets/deck/SOURCES.md)."
+    },
+    {
+      "type": "image-full",
+      "label": "Port operations",
+      "title": "Cranes do not wait for a late truck",
+      "lead": "Drayage slots are now booked inside the same system as line-haul.",
+      "image": "assets/deck/full-port.jpg",
+      "focus": "center 46%",
+      "credit": "Photo: Wolfgang Weiser / Pexels"
+    },
+    {
+      "type": "quote",
+      "label": "From the operating review",
+      "text": "We stopped selling trucks by the kilometre and started selling a schedule customers can plan around. That is what changed the margin.",
+      "by": "Ratna Prameswari",
+      "role": "Chief Operating Officer"
+    },
+    {
+      "type": "closing",
+      "label": "Next",
+      "title": "Three priorities for 2027",
+      "lead": "Carry the margin gain into the next phase of growth.",
+      "items": [
+        { "title": "Protect service levels", "text": "Hold on-time delivery above 96% while volumes grow." },
+        { "title": "Scale automation", "text": "Extend the warehouse pilot to three sites by Q3." },
+        { "title": "Test one corridor", "text": "Run a single cross-border lane with two anchor customers." }
+      ],
+      "meta": "PT Samudra Lintas Tbk · Investor relations · samudralintas.example"
+    }
+  ]
+}

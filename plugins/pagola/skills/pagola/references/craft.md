@@ -165,6 +165,9 @@ Rules:
 - Sparklines are optional micro-detail (thin bars or a simple line), not a
   card's centrepiece.
 - Slides carry real charts/tables; no hero-stat + bullet formula.
+  `pagola deck` computes column/bar/line/area/donut/stacked/waterfall
+  geometry from raw numbers and draws inline SVG — never hand-draw chart
+  geometry or fake a chart with bullets.
 
 ## 7. Genre expectations
 
@@ -178,6 +181,7 @@ Rules:
 | `letter` | A4 / Letter, 1 p | Ink letterhead, recipient, subject, serif body, signature | Quiet, formal |
 | `resume` | A4, 1 p | 34pt Georgia name, italic headline, contact row, two-column hairline | Personal, confident |
 | `slides` | 16:9, 6 slides | Six different layouts: dark cover, statement, chart, table, quote, next steps | Narrative, varied |
+| `pagola deck` | 16:9, any length | Cover/statement/KPI + photo slides + charts + flowcharts/diagrams (see `slides.md`) | Narrative, varied |
 | `book` | A5 | Title Zone art cover; quiet prose interior (`book-interior.md`) | Literary, calm |
 | `certificate` | A4 landscape, 1 p | Left-aligned letterpress title, 52pt Georgia recipient, guilloche + red monogram seal | Ceremonial, modern |
 | `menu` | A4, 1 p | Bistro masthead, hairline section rules, names + italic descriptions, ink prices | Appetising, editorial |

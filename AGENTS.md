@@ -6,11 +6,15 @@ Pagola to produce documents for end users, see `SKILL.md` instead.)
 ## What this repo is
 
 - **Product (v1, `main`):** HTML templates rendered to PDF by the
-  `blood-browser` binary. CLI `pagola` is a native Blood binary
-  (`src/main.blood`, built with `blood build` — no Python/sh runtime),
-  14 templates in `templates/`, examples in `examples/`, preview gallery in
-  `gallery/`, design references in `references/`, brand assets in `brand/`,
-  intro-video source and renders in `video/`.
+  `blood-browser` binary, plus the `pagola deck` generator for 16:9 slide
+  decks (`src/deck.blood`: 18 slide layouts, inline SVG charts/diagrams,
+  same engine). CLI `pagola` is a native Blood binary
+  (`src/main.blood` + `src/deck.blood`, built with `blood build` — no
+  Python/sh runtime), 14 templates in `templates/`, examples in `examples/`
+  (`deck.json` + `assets/deck/` for the deck generator), preview gallery in
+  `gallery/`, design references in `references/` (deck playbook:
+  `references/slides.md` + `references/slides/sheet-1.jpg`), brand assets in
+  `brand/`, intro-video source and renders in `video/`.
 - **Skill packaging:** canonical skill assets live at the repo root
   (`SKILL.md`, `references/`, `gallery/`, `examples/INDEX.md`) and are
   synced into the Claude plugin folder `plugins/pagola/skills/pagola/`
@@ -56,7 +60,8 @@ bash scripts/sync-skill.sh                 # sync SKILL.md/references/gallery/ex
 for t in financial-report report proposal invoice quotation letter resume slides book certificate menu newsletter poster infographic; do
   ./pagola render "$t" --data "examples/$t.json" -o "examples/$t.pdf"
 done
-python3 scripts/build_gallery.py           # rebuild gallery/ previews + overview.png (needs PyMuPDF + Pillow)
+./pagola deck examples/deck.json -o examples/deck.pdf   # deck generator sample (21 slides)
+python3 scripts/build_gallery.py           # rebuild gallery/ previews + overview.png + deck.png (needs PyMuPDF + Pillow)
 scripts/preview.sh examples/financial-report.pdf /tmp/preview 110          # rasterise any PDF for QA
 blood test                                 # Blood unit tests (template engine, src/main_tests.blood)
 blood build --release -o pagola            # build the CLI binary at repo root (gitignored)
@@ -73,6 +78,11 @@ blood build --release -o pagola            # build the CLI binary at repo root (
 - New templates need: template HTML (+ any asset in `templates/assets/`),
   `examples/<name>.json`, rendered `examples/<name>.pdf`, `gallery/<name>.png`,
   an entry in `examples/INDEX.md` and mentions in `SKILL.md`/`README.md`.
+- Deck generator changes (`src/deck.blood`) need: `blood test` coverage in
+  `src/main_tests.blood`, re-rendered `examples/deck.pdf` (21 slides),
+  refreshed `references/slides/sheet-1.jpg`, updated `references/slides.md`
+  schema/rubric, and the Linux CI deck smoke render. `pagola deck` strings
+  are escaped with `html_escape`; keep it that way (no raw JSON→HTML path).
 
 ## Release process
 

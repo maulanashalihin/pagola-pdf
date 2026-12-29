@@ -63,3 +63,50 @@ test "missing keys reported together" {
         }
     }
 }
+
+fn deck_html(json: str) -> str fails { CliFail } {
+    build_deck_html(root_of(json))?
+}
+
+test "deck builds slides, escapes copy and numbers pages" {
+    let html = deck_html("{\"meta\":{\"title\":\"T\",\"footer\":\"F & <G>\"},\"slides\":[{\"type\":\"statement\",\"title\":\"<script>x</script>\",\"lead\":\"ok\",\"metrics\":[]},{\"type\":\"closing\",\"title\":\"End\"}]}")?
+    assert html.contains("s-statement")
+    assert html.contains("&lt;script&gt;x&lt;/script&gt;")
+    assert !html.contains("<script>x")
+    assert html.contains("F &amp; &lt;G&gt;")
+    assert html.contains("01 / 02")
+}
+
+test "deck renders every chart type as inline svg" {
+    for ct in ["column", "bar", "line", "area", "donut", "stacked", "waterfall"] {
+        let html = deck_html("{\"slides\":[{\"type\":\"chart\",\"chart_type\":\"${ct}\",\"title\":\"T\",\"categories\":[\"A\",\"B\",\"C\",\"D\",\"E\"],\"series\":[{\"name\":\"S\",\"values\":[10,2,4,6,14]}],\"total_indices\":[5]}]}")?
+        assert html.contains("<svg")
+        assert html.contains("s-chart")
+        assert !html.contains("NaN")
+    }
+}
+
+test "deck validates chart shape and unknown slide types" {
+    let r = try { Option.Some(deck_html("{\"slides\":[{\"type\":\"chart\",\"chart_type\":\"column\",\"categories\":[\"a\",\"b\"],\"series\":[{\"name\":\"x\",\"values\":[1]}]}]}")?) } catch {
+        CliFail.Message { text, code: _ } => Option.Some(text)
+    }
+    match r {
+        .Some(msg) => assert msg.contains("1 values but 2 categories")
+        .None => assert false
+    }
+    let r2 = try { Option.Some(deck_html("{\"slides\":[{\"type\":\"carousel\"}]}")?) } catch {
+        CliFail.Message { text, code: _ } => Option.Some(text)
+    }
+    match r2 {
+        .Some(msg) => assert msg.contains("unknown slide type: carousel")
+        .None => assert false
+    }
+}
+
+test "deck number helpers" {
+    assert nice_axis4(1310.0f64) == 1600.0f64
+    assert fmt_val(1.7f64) == "1.7"
+    assert fmt_val(12.0f64) == "12"
+    assert fmt_pct1(46.36f64) == "46.4%"
+    assert pad2(3u64) == "03"
+}

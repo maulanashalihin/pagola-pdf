@@ -1,5 +1,40 @@
 # Changelog
 
+## Unreleased
+
+- **New `pagola deck` generator (16:9 PDF decks).** Native Blood subcommand
+  (`src/deck.blood`) that turns one JSON file into a full slide deck of any
+  length — **PDF only**, no PPTX. **18 slide layouts**: cover, section,
+  statement, kpi, image-split, image-full, image-grid, list, compare,
+  table, chart, flow, timeline, matrix, funnel, gantt, quote, closing.
+  All copy is HTML-escaped; required fields, table cell counts, chart series
+  lengths and layout item ranges are validated before rendering.
+- **7 inline-SVG chart types** with geometry computed from raw numbers:
+  column (grouped), bar (ranked/grouped), line (multi-series with end
+  labels), area, donut (legend + centre text), stacked (100%), waterfall
+  (bridge with `total_indices`, negatives supported). Zero baselines, clean
+  nice-step axes, direct labels, unit and source lines.
+- **5 diagram types** as generated SVG/HTML: `flow` (flowchart, 2–5 steps),
+  `timeline` (2–6 milestones), `matrix` (2×2), `funnel` (proportional bars),
+  `gantt` (roadmap grid, 1-based start/span). Optional `theme` overrides
+  ink/paper/accent/muted/faint/sand.
+- **Image-led slides + asset workflow.** `image-split` (left/right photo
+  panel), `image-full` (scrim + label/credit), `image-grid` (2–4 photos),
+  optional cover photo; local relative `assets/…` paths and `focus` crop
+  control. `references/media.md` gains "Slide imagery (16:9 decks)" (shot
+  list, landscape stock search with `blood-browser`, resolution, calm zones,
+  credits); no separate asset-browsing skill is needed.
+- **Playbook + sample.** `references/slides.md` (workflow, full field
+  schema, chart/diagram rules, limits, QA rubric), visual shelf
+  `references/slides/sheet-1.jpg`, and a 21-slide operating-review sample:
+  `examples/deck.json` + `examples/deck.pdf` with six Pexels images in
+  `examples/assets/deck/` (`SOURCES.md` records credits). `gallery/deck.png`
+  preview added; the 14-template gallery overview is unchanged.
+- **CLI/docs/tests:** `pagola deck <deck.json> -o <out.pdf> [--engine]
+  [--keep-html]`; SKILL/README/document-types/craft/technique docs updated;
+  Linux CI smoke-renders the sample deck; `blood test` covers deck build,
+  escaping, all chart types and validation errors.
+
 ## 0.10.0 — 2026-12-29
 
 - **Rebrand: blood-pdf → Pagola.** The product is now **Pagola**; "PDF" is a
