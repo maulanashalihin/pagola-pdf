@@ -32,5 +32,5 @@ data is fictional; copy a JSON file, replace the values, and render.
 - Missing keys fail with a single combined list of every missing path; fix
   them all at once and re-render.
 - For freeform documents, copy a template (plus `templates/assets/` if used)
-  and edit the HTML/CSS; `blood-pdf render ./path.html --data data.json`
+  and edit the HTML/CSS; `pagola render ./path.html --data data.json`
   works with any HTML file.

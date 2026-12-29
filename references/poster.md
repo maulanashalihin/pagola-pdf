@@ -64,7 +64,7 @@ Follow [`media.md`](media.md), in order of preference:
    subject, no text or lettering, limited palette.
 3. **Search a free stock photo** — `media.md` §1: write a shot list,
    search 3–5 concrete queries with the orientation filter, browse with
-   `blood-browser links "<search URL>" --json` (it ships with blood-pdf),
+   `blood-browser links "<search URL>" --json` (it ships with Pagola),
    shortlist by eye (`media-sheet.jpg`), check licence + resolution,
    download full size into `assets/`.
 4. **Open-license / public-domain illustration** — `media.md` §5.
@@ -104,10 +104,10 @@ The built-in and reference layouts use `@page { size: A3; margin: 0 }`
 and a fixed 297×419 mm poster block. Render with:
 
 ```bash
-blood-pdf render poster --data data.json -o poster.pdf
+pagola render poster --data data.json -o poster.pdf
 # data.json selects the model: "layout": "scrim" | "band" | "window" | "split"
 # or a copied standalone layout:
-blood-pdf render poster.html --data data.json -o poster.pdf
+pagola render poster.html --data data.json -o poster.pdf
 ```
 
 Check the PDF is exactly one A3 page, with no white margin strip and no

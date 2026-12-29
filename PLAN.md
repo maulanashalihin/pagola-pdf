@@ -1,5 +1,7 @@
 # PLAN: blood-pdf
 
+> Historical research document (pre-0.10.0). The product is now **Pagola**; references to `blood-pdf` below are the former name.
+
 Plan document (draft for confirmation — the goal and definition of done below
 are only frozen once the owner approves the approach and the decisions in
 Section 8). Research date: 28 December 2026. Prior benchmark findings: `RESEARCH.md`.

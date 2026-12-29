@@ -3,16 +3,16 @@
 ## Reporting a vulnerability
 
 Report a problem privately through GitHub's private vulnerability reporting:
-<https://github.com/maulanashalihin/blood-pdf/security/advisories/new>
+<https://github.com/maulanashalihin/pagola-pdf/security/advisories/new>
 (or the repository's **Security → Report a vulnerability** tab).
 
 Please do not open a public issue for an unfixed vulnerability. Include the
-affected version (`blood-pdf version`), a minimal reproduction, and the
+affected version (`pagola version`), a minimal reproduction, and the
 impact you observed. No response-time or bounty commitment is made.
 
 ## Scope
 
-In scope: the `blood-pdf` CLI (`src/main.blood`), the bundled templates,
+In scope: the `pagola` CLI (`src/main.blood`), the bundled templates,
 and the release packaging.
 
 Out of scope:
@@ -22,16 +22,16 @@ Out of scope:
 - The [Blood programming language](https://github.com/anomalyco/blood)
   toolchain, which is early pre-alpha software.
 
-## What blood-pdf runs and reads
+## What Pagola runs and reads
 
-- **One external program:** `blood-pdf` starts only the pinned
+- **One external program:** `pagola` starts only the pinned
   `blood-browser` engine binary (or the path given by `--engine` /
   `BLOOD_BROWSER_BIN`). It runs with fixed flags and paths supplied on the
   command line or in the template location; template and JSON content are
   written to an HTML file and are never passed as shell commands or as
   arbitrary command-line arguments. No shell is invoked.
 - **Local only:** rendering reads local template/JSON files and writes
-  local PDF/HTML files. `blood-pdf` makes no network requests itself.
+  local PDF/HTML files. `pagola` makes no network requests itself.
 - **Escaped by construction:** every `{{placeholder}}` substitution is
   HTML-escaped; missing data keys fail before rendering.
 

@@ -4,7 +4,7 @@
 its own art direction (see `craft.md` §1) — they are starting points, not
 one house style. Read the template file for the exact placeholder schema
 and copy the matching `examples/<name>.json` (installed at
-`~/.local/share/blood-pdf/examples/`).
+`~/.local/share/pagola/examples/`).
 
 | Template | Paper | Example pages | Use for | Art direction / key anchors |
 |---|---|---|---|---|
@@ -59,8 +59,8 @@ and copy the matching `examples/<name>.json` (installed at
 
 ## Template sizes & defaults
 
-- Template paper hints are declared as `<!-- blood-pdf:paper ... -->`;
-  `blood-pdf render` uses them when `--paper` is not passed.
+- Template paper hints are declared as `<!-- pagola:paper ... -->`;
+  `pagola render` uses them when `--paper` is not passed.
 - A4/Letter templates (`financial-report`, `invoice`, `letter` plus A4 `report`,
   `proposal`, `resume`, `quotation`, `menu`, `newsletter`, `infographic`) are
   designed for portrait A4; `--paper Letter` works on `financial-report`,
@@ -75,7 +75,7 @@ and copy the matching `examples/<name>.json` (installed at
 
 - Copy a template to a project folder, copy `templates/assets/` beside it
   if it uses assets, edit copy/layout/CSS freely, and render with
-  `blood-pdf render ./my-template.html --data data.json -o out.pdf`.
+  `pagola render ./my-template.html --data data.json -o out.pdf`.
 - Change palette and typography deliberately for the client — choose one
   accent and one type pairing, keep tokens in `:root`, don't scatter raw
   hex values. Each template's tokens are its own; there is no global theme

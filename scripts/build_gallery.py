@@ -105,7 +105,7 @@ def build_overview():
     mw = int(mark.width * mh / mark.height)
     mark = mark.resize((mw, mh), Image.LANCZOS)
     sheet.paste(mark, (x + 34, y + 32), mark)
-    draw.text((x + 34, y + 110), "blood-pdf", fill=(255, 255, 255), font=font(46, bold=True))
+    draw.text((x + 34, y + 110), "pagola", fill=(255, 255, 255), font=font(46, bold=True))
     draw.text((x + 34, y + 184), "HTML templates + JSON data", fill=(243, 198, 204), font=font(23))
     draw.text((x + 34, y + 220), "to print-ready PDF", fill=(243, 198, 204), font=font(23))
     draw.rectangle([x + 34, y + 270, x + 110, y + 274], fill=RED)
@@ -113,13 +113,13 @@ def build_overview():
         "14 templates · 7 paper classes",
         "A distinct direction per document",
         "Tested recipes · review rubric",
-        "One command: blood-pdf render",
+        "One command: pagola render",
     ]
     yy = y + 304
     for line in lines:
         draw.text((x + 34, yy), line, fill=(255, 255, 255), font=font(21))
         yy += 38
-    draw.text((x + 34, y + lh + fh - 48), "github.com/maulanashalihin/blood-pdf",
+    draw.text((x + 34, y + lh + fh - 48), "github.com/maulanashalihin/pagola-pdf",
               fill=(201, 154, 162), font=font(17))
 
     # tile 15: palette / art-direction card (user-facing: palettes are editable)
@@ -153,7 +153,7 @@ def build_overview():
     steps = [
         ("1", "Describe the document", "report · invoice · book · deck"),
         ("2", "Agent fills the content", "picks or adapts a template"),
-        ("3", "One command renders it", "blood-pdf render …"),
+        ("3", "One command renders it", "pagola render …"),
         ("4", "Checked PDF delivered", "every page reviewed first"),
     ]
     sy = y + 126
@@ -221,7 +221,7 @@ def build_overview():
         draw.text((x + 58, yy), line, fill=INK, font=font(21))
         yy += 58
     draw.rectangle([x + 34, y + lh + fh - 64, x + tw - 34, y + lh + fh - 63], fill=GREY)
-    draw.text((x + 34, y + lh + fh - 48), "one command: blood-pdf render",
+    draw.text((x + 34, y + lh + fh - 48), "one command: pagola render",
               fill=(125, 98, 106), font=font(18))
 
     out = GALLERY / "overview.png"

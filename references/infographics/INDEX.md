@@ -70,7 +70,7 @@ All four layouts accept the same JSON shape (unused fields are ignored):
 3. Replace the data with real numbers from the user or a cited source;
    recompute `pct`/`h_px` from the real values — never type a bar height
    that does not match its label.
-4. Render it (`blood-pdf render infographic.html --data data.json -o
+4. Render it (`Pagola render infographic.html --data data.json -o
    infographic.pdf`) — or use the built-in template with `"layout":
    "pulse" | "hero" | "bars" | "timeline"`. Check it stays one A4 page and
    that the source line is present.

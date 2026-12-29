@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Build release artifacts for THIS platform:
-#   dist/blood-pdf-<version>-<os>-<arch>.tar.gz (+ .sha256)  native CLI binary + payload
-#   dist/blood-pdf-skill-<version>.zip (+ .sha256)           Claude / agent skill upload
+#   dist/pagola-pdf-<version>-<os>-<arch>.tar.gz (+ .sha256)  native CLI binary + payload
+#   dist/pagola-skill-<version>.zip (+ .sha256)        Claude / agent skill upload
 # Multi-platform releases: Linux/Windows tarballs are built by
 # .github/workflows/release.yml on native runners; this script builds the
 # local platform's tarball (macOS on the maintainer machine).
-# Tarball contents: blood-pdf binary, templates/, examples/, gallery/,
+# Tarball contents: pagola binary, templates/, examples/, gallery/,
 # references/, brand/, committed video/, SKILL.md, README, LICENSE, CHANGELOG,
 # SECURITY.md, VERSION
 set -euo pipefail
@@ -20,8 +20,8 @@ case "$OS" in
   MINGW*|MSYS*|CYGWIN*) OS=windows ;;
 esac
 case "$ARCH" in arm64|aarch64) ARCH=arm64 ;; x86_64|amd64) ARCH=x64 ;; esac
-BINNAME="blood-pdf"
-[ "$OS" = windows ] && BINNAME="blood-pdf.exe"
+BINNAME="pagola"
+[ "$OS" = windows ] && BINNAME="pagola.exe"
 
 command -v blood >/dev/null 2>&1 || {
   echo "error: blood compiler not found on PATH (install Blood toolchain 0.0.25)" >&2
@@ -33,11 +33,11 @@ bash "$ROOT/scripts/sync-skill.sh" >/dev/null
 
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
-PKG="blood-pdf-${VERSION}-${OS}-${ARCH}"
+PKG="pagola-pdf-${VERSION}-${OS}-${ARCH}"
 STAGE="$WORK/$PKG"
 mkdir -p "$STAGE" "$ROOT/dist"
 
-blood build --release -o "$STAGE/$BINNAME" blood_pdf.main
+blood build --release -o "$STAGE/$BINNAME" pagola.main
 cp "$ROOT/SKILL.md" "$ROOT/README.md" "$ROOT/LICENSE" "$ROOT/CHANGELOG.md" \
    "$ROOT/SECURITY.md" "$ROOT/VERSION" "$STAGE/"
 cp -R "$ROOT/templates" "$STAGE/templates"
@@ -60,16 +60,16 @@ else
   sha256sum "${PKG}.tar.gz" > "${PKG}.tar.gz.sha256"
 fi
 
-# Skill zip (top-level folder blood-pdf/).
-SKILL_ZIP="$ROOT/dist/blood-pdf-skill-${VERSION}.zip"
-(cd "$ROOT/plugins/blood-pdf/skills" && zip -qr "$SKILL_ZIP" blood-pdf)
+# Skill zip (top-level folder pagola/).
+SKILL_ZIP="$ROOT/dist/pagola-skill-${VERSION}.zip"
+(cd "$ROOT/plugins/pagola/skills" && zip -qr "$SKILL_ZIP" pagola)
 if command -v shasum >/dev/null 2>&1; then
-  (cd "$ROOT/dist" && shasum -a 256 "blood-pdf-skill-${VERSION}.zip" > "blood-pdf-skill-${VERSION}.zip.sha256")
+  (cd "$ROOT/dist" && shasum -a 256 "pagola-skill-${VERSION}.zip" > "pagola-skill-${VERSION}.zip.sha256")
 else
-  (cd "$ROOT/dist" && sha256sum "blood-pdf-skill-${VERSION}.zip" > "blood-pdf-skill-${VERSION}.zip.sha256")
+  (cd "$ROOT/dist" && sha256sum "pagola-skill-${VERSION}.zip" > "pagola-skill-${VERSION}.zip.sha256")
 fi
 
 echo "built: dist/${PKG}.tar.gz"
 cat "${PKG}.tar.gz.sha256"
-echo "built skill zip: blood-pdf-skill-${VERSION}.zip"
-cat "blood-pdf-skill-${VERSION}.zip.sha256"
+echo "built skill zip: pagola-skill-${VERSION}.zip"
+cat "pagola-skill-${VERSION}.zip.sha256"

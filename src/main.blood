@@ -1,21 +1,21 @@
-/// blood-pdf — render HTML templates + JSON data to PDF via blood-browser.
+/// pagola — render HTML templates + JSON data to PDF via blood-browser.
 /// Native Blood binary: no Python, no shell installer required at runtime.
-namespace blood_pdf
+namespace pagola
 
-const VERSION: str = "0.9.0"
+const VERSION: str = "0.10.0"
 const PINNED_ENGINE: str = "0.1.12"
 const DEFAULT_MARGIN: str = "16mm 16mm 18mm 16mm"
 
-const HELP: str = r#"blood-pdf — render HTML templates to PDF via blood-browser
+const HELP: str = r#"pagola — render HTML templates to PDF via blood-browser
 
 Usage:
-  blood-pdf render <template> --data <data.json> -o <out.pdf> [--paper <size>] [--margin <css>] [--engine <path>] [--keep-html <path>]
-  blood-pdf doctor [--engine <path>]
-  blood-pdf templates
-  blood-pdf version
+  pagola render <template> --data <data.json> -o <out.pdf> [--paper <size>] [--margin <css>] [--engine <path>] [--keep-html <path>]
+  pagola doctor [--engine <path>]
+  pagola templates
+  pagola version
 "#
 
-const SMOKE_HTML: str = "<!DOCTYPE html><html><head><meta charset='utf-8'><title>smoke</title><style>@page{size:A4;margin:16mm}</style></head><body><h1>blood-pdf smoke</h1><p>render ok</p></body></html>"
+const SMOKE_HTML: str = "<!DOCTYPE html><html><head><meta charset='utf-8'><title>smoke</title><style>@page{size:A4;margin:16mm}</style></head><body><h1>pagola smoke</h1><p>render ok</p></body></html>"
 
 pub enum CliFail { Message { text: str, code: u64 } }
 
@@ -720,8 +720,8 @@ fn is_paper_byte(b: u8) -> bool {
 }
 
 fn paper_hint(text: [u8]) -> Option<str> {
-    let .Some(at) = find_bytes(text, std.bytes.of_str("blood-pdf:paper"), 0u64) else { return Option.None }
-    let p = at + 15u64
+    let .Some(at) = find_bytes(text, std.bytes.of_str("pagola:paper"), 0u64) else { return Option.None }
+    let p = at + 12u64
     p = skip_ws(text, p)
     let start = p
     while p < text.len() && is_paper_byte(text[p]) {
@@ -805,7 +805,7 @@ fn engine_version(engine: str) -> str needs { std.sys.Process } fails { std.sys.
 
 fn template_dirs() -> Vec<str> needs { std.sys.Env } {
     let dirs: Vec<str> = Vec.new()
-    match std.sys.Env.var("BLOOD_PDF_TEMPLATES") {
+    match std.sys.Env.var("PAGOLA_TEMPLATES") {
         .Some(v) => {
             if !v.is_empty() {
                 dirs.push(expand_user(v))
@@ -815,7 +815,7 @@ fn template_dirs() -> Vec<str> needs { std.sys.Env } {
     }
     let home = home_dir()
     if !home.is_empty() {
-        dirs.push(std.path.join(std.path.join(std.path.join(std.path.join(home, ".local"), "share"), "blood-pdf"), "templates"))
+        dirs.push(std.path.join(std.path.join(std.path.join(std.path.join(home, ".local"), "share"), "pagola"), "templates"))
     }
     dirs.push("templates".clone())
     dedup_strs(dirs)
@@ -963,7 +963,7 @@ fn cmd_render(argv: Vec<str>) -> u64 needs { std.sys.Env, std.sys.Fs, std.sys.Pr
         std.sys.Fs.write(args.keep_html.clone(), rendered.clone())?
     }
     // Render beside the template so relative assets (images/, fonts/) resolve.
-    let rendered_path = std.path.join(parent_or_dot(template_path.clone()), ".blood-pdf.rendered.html")
+    let rendered_path = std.path.join(parent_or_dot(template_path.clone()), ".pagola.rendered.html")
     std.sys.Fs.write(rendered_path.clone(), rendered.clone())?
     let rendered_url_path = std.sys.Fs.resolve(rendered_path.clone())?
     let eargs: Vec<str> = Vec.new()
@@ -1014,7 +1014,7 @@ fn cmd_doctor(engine_arg: str) -> u64 needs { std.sys.Env, std.sys.Fs, std.sys.P
             .None => "/tmp".clone(),
         },
     }
-    let tmpdir = std.path.join(base, "blood-pdf-doctor")
+    let tmpdir = std.path.join(base, "pagola-doctor")
     std.sys.Fs.make_dir_all(tmpdir.clone())?
     let html_path = std.path.join(tmpdir.clone(), "smoke.html")
     let pdf_path = std.path.join(tmpdir.clone(), "smoke.pdf")
@@ -1081,7 +1081,7 @@ fn run_cli(argv: Vec<str>) -> u64 needs { std.sys.Env, std.sys.Fs, std.sys.Proce
     }
     let first = argv[0].clone()
     if first == "--version" || first == "version" {
-        outln("blood-pdf ${VERSION}")?
+        outln("pagola ${VERSION}")?
         return 0u64
     }
     if first == "-h" || first == "--help" || first == "help" {

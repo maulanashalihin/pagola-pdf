@@ -47,8 +47,8 @@ jobs:
           BLOOD_BROWSER_BIN: ${{ runner.temp }}/blood-browser
         run: |
           mkdir -p "$RUNNER_TEMP/bin"
-          blood build --release -o "$RUNNER_TEMP/bin/blood-pdf" blood_pdf.main
-          BIN="$RUNNER_TEMP/bin/blood-pdf"
+          blood build --release -o "$RUNNER_TEMP/bin/pagola" pagola.main
+          BIN="$RUNNER_TEMP/bin/pagola"
           "$BIN" version
           "$BIN" templates
           for t in invoice financial-report slides book poster infographic; do
@@ -93,11 +93,11 @@ jobs:
       - name: build and smoke render (real Windows engine)
         shell: pwsh
         run: |
-          $bin = Join-Path $env:RUNNER_TEMP 'bin\blood-pdf.exe'
-          blood build --release -o $bin blood_pdf.main
+          $bin = Join-Path $env:RUNNER_TEMP 'bin\pagola.exe'
+          blood build --release -o $bin pagola.main
           if ($LASTEXITCODE -ne 0) { throw "blood build failed: $LASTEXITCODE" }
           $env:BLOOD_BROWSER_BIN = Join-Path $env:RUNNER_TEMP 'blood-browser.exe'
-          $env:BLOOD_PDF_TEMPLATES = Join-Path $PWD 'templates'
+          $env:PAGOLA_TEMPLATES = Join-Path $PWD 'templates'
           & $bin version
           if ($LASTEXITCODE -ne 0) { throw "version failed: $LASTEXITCODE" }
           foreach ($t in 'invoice','poster','infographic') {

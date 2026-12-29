@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.10.0 — 2026-12-29
+
+- **Rebrand: blood-pdf → Pagola.** The product is now **Pagola**; "PDF" is a
+  descriptor only (`pagola-pdf` repo, `pagola.dev` + `pagolapdf.com`,
+  tagline "Print-ready PDFs from HTML + JSON"). New identity in `brand/`:
+  Inter ExtraBold wordmark whose "o" is a press-red disc with a folded page
+  corner, standalone `mark` (light/dark), one-colour `wordmark`, ink-tile
+  `icon`, refreshed `banner.png`, `readme-{light,dark}.png` and
+  `library.png` promos drawn from the current 14-template gallery. The old
+  page/fold/drop mark is retired.
+- **CLI renamed `pagola`.** Blood package/namespace `blood_pdf` → `pagola`;
+  binary `blood-pdf` → `pagola`; template paper hint
+  `<!-- blood-pdf:paper … -->` → `<!-- pagola:paper … -->`; env
+  `BLOOD_PDF_TEMPLATES` → `PAGOLA_TEMPLATES`; install share dir
+  `~/.local/share/pagola`; skill/plugin folder `pagola` (plugin under
+  `plugins/pagola/`).
+- **Repo renamed `pagola-pdf`.** Release tarballs
+  `pagola-pdf-<version>-<os>-<arch>.tar.gz`, skill zip
+  `pagola-skill-<version>.zip`; README, SKILL, references, scripts, CI and
+  release workflows updated for the new name; `PLAN.md` / `APPROACHES.md`
+  keep the old name as history.
+- **Intro film rebuilt as Pagola (50.0 s).** Same 50 s edit, now with the
+  Pagola logo, `pagola render invoice` command, 14-template wall (adds the
+  `infographic` card and a new freeform card), 14 art directions, and the new
+  `github.com/maulanashalihin/pagola-pdf` close. VO1/VO2 regenerated for
+  “Pagola” / “Fourteen”; VO6 splices the new “Pagola.” into the existing
+  close tail. Posters and `video/intro/script.md` refreshed.
+
 ## 0.9.0 — 2026-12-29
 
 - **Poster split into two templates — art-led `poster` and data-led

@@ -1,4 +1,4 @@
-# Craft rules: what makes a blood-pdf document look designed
+# Craft rules: what makes a Pagola document look designed
 
 A good document looks like it was made **for its job**, not poured into a
 template. Each built-in template has its own art direction — paper, type

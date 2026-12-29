@@ -33,7 +33,7 @@ Column** for a bold date block and a short title.
    expects and any overlay text stays readable. The sample art lives in
    [`assets/`](assets/) (credits in [`assets/SOURCES.md`](assets/SOURCES.md));
    copy the file beside your poster when you move it.
-4. Fill the placeholders (`blood-pdf render poster.html --data data.json
+4. Fill the placeholders (`Pagola render poster.html --data data.json
    -o poster.pdf`) — or use the built-in template with `"layout":
    "scrim" | "band" | "window" | "split"`. Use [`sample.json`](sample.json)
    as the field list.

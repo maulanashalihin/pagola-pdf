@@ -2,18 +2,18 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="brand/readme-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="brand/readme-light.png">
-    <img src="brand/readme-light.png" alt="blood-pdf — HTML templates + JSON data, rendered to print-ready PDFs" width="100%">
+    <img src="brand/readme-light.png" alt="Pagola — HTML templates + JSON data, rendered to print-ready PDFs" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/maulanashalihin/blood-pdf/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/maulanashalihin/blood-pdf/ci.yml?branch=main&amp;style=flat-square&amp;label=CI" alt="CI status"></a>
-  <a href="https://github.com/maulanashalihin/blood-pdf/releases/latest"><img src="https://img.shields.io/github/v/release/maulanashalihin/blood-pdf?style=flat-square&amp;label=release&amp;color=8c1f18" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/maulanashalihin/blood-pdf?style=flat-square&amp;color=1b1215" alt="MIT license"></a>
+  <a href="https://github.com/maulanashalihin/pagola-pdf/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/maulanashalihin/pagola-pdf/ci.yml?branch=main&amp;style=flat-square&amp;label=CI" alt="CI status"></a>
+  <a href="https://github.com/maulanashalihin/pagola-pdf/releases/latest"><img src="https://img.shields.io/github/v/release/maulanashalihin/pagola-pdf?style=flat-square&amp;label=release&amp;color=8c1f18" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/maulanashalihin/pagola-pdf?style=flat-square&amp;color=1b1215" alt="MIT license"></a>
   <a href="SKILL.md#setup-once-per-machine-executed-by-the-agent"><img src="https://img.shields.io/badge/downloads-SHA--256%20verified-1b1215?style=flat-square" alt="Downloads SHA-256 verified"></a>
 </p>
 
-**The user describes the document; the AI agent does the rest.** blood-pdf
+**The user describes the document; the AI agent does the rest.** Pagola
 renders HTML templates filled with plain JSON data into beautiful, fast,
 deterministic PDFs — drawn by
 [`blood-browser`](https://github.com/context-dot-dev/blood-browser) 0.1.12,
@@ -28,9 +28,9 @@ time. How this stacks up against the Python-based generators it replaces —
 speed, memory, footprint — is measured under
 [Benchmarks](#benchmarks) below.
 
-![blood-pdf — 14 templates, 14 art directions](brand/library.png)
+![Pagola — 14 templates, 14 art directions](brand/library.png)
 
-![blood-pdf template gallery](gallery/overview.png)
+![Pagola template gallery](gallery/overview.png)
 
 *14 built-in templates across 7 paper classes — each with its own art
 direction and typographic voice, not one house template. Open
@@ -50,9 +50,9 @@ Copy-paste this prompt to your AI agent (Claude Code, OpenCode, or any
 terminal agent):
 
 ```
-Set up blood-pdf on this machine.
-https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.9.0/SKILL.md
-Follow its Setup section and report back only when `blood-pdf doctor` passes.
+Set up Pagola on this machine.
+https://raw.githubusercontent.com/maulanashalihin/pagola-pdf/v0.10.0/SKILL.md
+Follow its Setup section and report back only when `pagola doctor` passes.
 ```
 
 The prompt stays short on purpose: the Setup section in `SKILL.md` is the
@@ -63,44 +63,44 @@ For developers working from a checkout, build the CLI from source with
 the [Blood toolchain](https://github.com/anomalyco/blood) (0.0.25):
 
 ```bash
-blood build --release -o blood-pdf   # native binary (blood-pdf.exe on Windows)
-./blood-pdf doctor                   # verify any time
+blood build --release -o pagola      # native binary (pagola.exe on Windows)
+./pagola doctor                      # verify any time
 ```
 
 ### As an agent skill (Claude plugin / zip)
 
-The setup prompt above already registers blood-pdf as a skill with every
+The setup prompt above already registers Pagola as a skill with every
 detected agent on the machine (Claude Code, OpenCode, Codex — wherever
 their config directory already exists), so future sessions load it
 automatically. This repository is also packaged as an agent skill for
 manual and plugin installs:
 
 - **Claude Code plugin:**
-  `/plugin marketplace add maulanashalihin/blood-pdf` then
-  `/plugin install blood-pdf@blood-pdf`
-- **Claude.ai / Claude desktop:** download `blood-pdf-skill-0.9.0.zip` from
-  the [latest release](https://github.com/maulanashalihin/blood-pdf/releases/latest)
+  `/plugin marketplace add maulanashalihin/pagola-pdf` then
+  `/plugin install pagola@pagola`
+- **Claude.ai / Claude desktop:** download `pagola-skill-0.10.0.zip` from
+  the [latest release](https://github.com/maulanashalihin/pagola-pdf/releases/latest)
   and upload it under Customize → Skills.
-- **Manual:** copy `plugins/blood-pdf/skills/blood-pdf` into
-  `~/.claude/skills/blood-pdf`.
+- **Manual:** copy `plugins/pagola/skills/pagola` into
+  `~/.claude/skills/pagola`.
 
 The skill bundles `SKILL.md`, the craft/review/engine references, the
 technique recipes, the visual gallery, and the example index. After setup,
-everything lives under `~/.local/share/blood-pdf/`.
+everything lives under `~/.local/share/pagola/`.
 
 ## Usage
 
 ```bash
-blood-pdf render invoice   --data examples/invoice.json   -o invoice.pdf
-blood-pdf render proposal  --data examples/proposal.json  -o proposal.pdf
-blood-pdf render report    --data examples/report.json    -o report.pdf
-blood-pdf render slides    --data examples/slides.json    -o slides.pdf
-blood-pdf templates     # list installed templates
-blood-pdf doctor        # check engine + smoke render
-blood-pdf version
+pagola render invoice   --data examples/invoice.json   -o invoice.pdf
+pagola render proposal  --data examples/proposal.json  -o proposal.pdf
+pagola render report    --data examples/report.json    -o report.pdf
+pagola render slides    --data examples/slides.json    -o slides.pdf
+pagola templates        # list installed templates
+pagola doctor           # check engine + smoke render
+pagola version
 ```
 
-Installed examples live at `~/.local/share/blood-pdf/examples/`; in a
+Installed examples live at `~/.local/share/pagola/examples/`; in a
 checkout they are under `examples/`. A template may be a built-in name or a
 path to your own `.html` file (with or without `--data`).
 
@@ -141,7 +141,7 @@ JSON example in [`examples/`](examples/INDEX.md).
 | [`poster`](gallery/poster.png) | A3 | Art-led event poster: 4 layouts via `layout` field (scrim, band, window, split) — artwork, oversized title, date/venue/CTA grid, footer |
 | [`infographic`](gallery/infographic.png) | A4 | Data infographic: 4 layouts via `layout` field (pulse, hero, bars, timeline) — editorial title, hero stat, proportional bar band, 3-stat ledger, source footer |
 
-Each template declares its default paper via a `<!-- blood-pdf:paper … -->`
+Each template declares its default paper via a `<!-- pagola:paper … -->`
 hint; `--paper` overrides it (a preset or explicit CSS dimensions). Paper
 sizes follow the standards in `AGENTS.md`: document templates render on A4 by
 default (Letter verified on `financial-report`, `invoice`, `letter`), `slides` on
@@ -157,16 +157,16 @@ are committed as `examples/<name>.pdf`.
 
 Fair test: every HTML engine gets the **same filled template** — the shipped
 `templates/financial-report.html` filled with `examples/financial-report.json`
-(3 A4 pages; HTML exported with `blood-pdf render … --keep-html`). Warm
+(3 A4 pages; HTML exported with `pagola render … --keep-html`). Warm
 median of 5 fresh-process runs including startup, Apple silicon, December
 2026; Max RSS from `/usr/bin/time -l`. Each tool runs its own default
-backend — blood-browser for blood-pdf, WeasyPrint's own renderer, ReportLab
+backend — blood-browser for Pagola, WeasyPrint's own renderer, ReportLab
 inside xhtml2pdf, Chromium via Playwright; no Python engine goes through
 blood-browser. Reproduce with `scripts/benchmark_templates.py`.
 
 | Engine | Compose (warm) | Max RSS | PDF size | Runtime dependencies |
 |---|---|---|---|---|
-| **blood-pdf** (Blood binary + blood-browser) | **0.03s** | **31 MB** | **66 KB** | **None** — 2 native binaries (0.6 MB CLI + 24 MB engine, ~25 MB total) |
+| **Pagola** (Blood binary + blood-browser) | **0.03s** | **31 MB** | **66 KB** | **None** — 2 native binaries (0.6 MB CLI + 24 MB engine, ~25 MB total) |
 | xhtml2pdf 0.2.29 (Python, HTML→ReportLab) | 0.27s | 65 MB | 13 KB (layout broken) | Python 3.14 (88 MB) + ~54 MB pip packages (xhtml2pdf, ReportLab, lxml, Pillow, pypdf, svglib, html5lib) |
 | Chromium via Playwright 1.66 (Python) | 0.37s | 130 MB† | 211 KB | Python 3.14 (88 MB) + Playwright (~170 MB incl. Node driver) + Chromium headless shell (~210 MB; full Chromium ~380 MB) |
 | WeasyPrint 68.1 (Python, HTML/CSS) | 0.44s | 105 MB | 39 KB | Python 3.14 (88 MB) + ~44 MB pip packages + system Pango/Cairo/HarfBuzz/Fontconfig |
@@ -174,11 +174,11 @@ blood-browser. Reproduce with `scripts/benchmark_templates.py`.
 † Chromium runs several helper processes; summed RSS peaks around 470 MB.
 `/usr/bin/time -l` reports the largest single process.
 
-All three pages are visually indistinguishable between blood-pdf, WeasyPrint
+All three pages are visually indistinguishable between Pagola, WeasyPrint
 and Chromium; xhtml2pdf ignores flex/`box-sizing` (chart bars disappear,
 spacing breaks). On the one-page `invoice` template with the same method:
-blood-pdf 0.02s, xhtml2pdf 0.20s, WeasyPrint 0.33s, Chromium 0.37s. Per 100
-documents on `financial-report`: ~3s (blood-pdf) vs ~27s (xhtml2pdf), ~37s
+Pagola 0.02s, xhtml2pdf 0.20s, WeasyPrint 0.33s, Chromium 0.37s. Per 100
+documents on `financial-report`: ~3s (Pagola) vs ~27s (xhtml2pdf), ~37s
 (Chromium), ~44s (WeasyPrint). The footprint difference is sharper: two
 native binaries against an interpreter, pip packages and (for Chromium) a
 browser download. The trade-offs are equally concrete: blood-browser files
@@ -232,24 +232,28 @@ references that make its output consistent:
 
 ## Brand
 
-The identity lives in [`brand/`](brand/README.md): horizontal and icon
-lockups for light and dark backgrounds (`logo.svg/png`, `mark.svg/png`,
-`wordmark.svg/png`), theme-aware 1600×460 README banners
-(`readme-light.png`, `readme-dark.png`), a 1280×640 social banner
-(`brand/banner.png`), and usage rules. The mark is a document page in ink
-with a deep-burgundy fold and a single blood-red drop; the wordmark is
-Inter ExtraBold with a red hyphen, outlined in the SVGs so it renders
-identically everywhere. The README banner is drawn with
+The identity lives in [`brand/`](brand/README.md): the wordmark
+`logo.svg/png` (light) and `logo-dark.svg/png` (dark), the standalone
+`mark.svg/png`, the one-colour `wordmark.svg/png`, the ink-tile
+`icon.svg/png`, theme-aware 1600×460 README banners (`readme-light.png`,
+`readme-dark.png`), a 1280×640 social banner (`brand/banner.png`),
+`brand/library.png`, and usage rules. **Pagola** is set in Inter ExtraBold
+(wght 800, opsz 32, tracking −0.044em) — outlined in the SVGs so it renders
+identically everywhere — and its "o" is a press-red disc with a folded page
+corner: one shape that reads as the letter **o**, a **page**, and a
+**fold**. The README banner is drawn with
 [Bediz](https://github.com/code-a-man/bediz) from
-`scripts/draw_readme_banner.mjs`.
+`scripts/draw_readme_banner.mjs`. "PDF" is a descriptor only, never part of
+the wordmark: the product is Pagola, the repo `pagola-pdf`, and the domains
+are `pagola.dev` (+ `pagolapdf.com`).
 
 ## Security
 
 - **Reporting:** use GitHub's private
-  [vulnerability reporting](https://github.com/maulanashalihin/blood-pdf/security/advisories/new);
+  [vulnerability reporting](https://github.com/maulanashalihin/pagola-pdf/security/advisories/new);
   see [`SECURITY.md`](SECURITY.md). Engine issues belong to
   [`blood-browser`](https://github.com/context-dot-dev/blood-browser).
-- **Process execution:** `blood-pdf` starts exactly one external program —
+- **Process execution:** `pagola` starts exactly one external program —
   the pinned `blood-browser` engine binary (or the path given by `--engine`
   / `BLOOD_BROWSER_BIN`). Arguments are fixed flags plus CLI-supplied paths;
   template and JSON content are written to an HTML file and are never turned
@@ -266,7 +270,7 @@ identically everywhere. The README banner is drawn with
   `Georgia, "Times New Roman", serif`).
 - PDF/A and tagged PDF are engine roadmap items, not v1 promises.
 - Prebuilt binaries exist for macOS arm64, Linux x64/arm64, and Windows
-  x64 only. On other platforms, build `blood-pdf` from source with the
+  x64 only. On other platforms, build `pagola` from source with the
   Blood toolchain and supply the engine via `BLOOD_BROWSER_BIN`.
 
 ## Roadmap

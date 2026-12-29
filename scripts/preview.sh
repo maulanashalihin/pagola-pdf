@@ -15,7 +15,7 @@ if [ $# -lt 1 ]; then
   exit 2
 fi
 PDF="$1"
-OUT="${2:-${TMPDIR:-/tmp}/blood-pdf-preview}"
+OUT="${2:-${TMPDIR:-/tmp}/pagola-preview}"
 DPI="${3:-110}"
 [ -f "$PDF" ] || { echo "error: PDF not found: $PDF" >&2; exit 1; }
 PDF_ABS="$(cd "$(dirname "$PDF")" && pwd)/$(basename "$PDF")"

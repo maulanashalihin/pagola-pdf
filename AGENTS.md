@@ -1,22 +1,22 @@
-# AGENTS.md — working on the blood-pdf repository
+# AGENTS.md — working on the Pagola repository
 
-Conventions for AI agents developing blood-pdf itself. (For agents *using*
-blood-pdf to produce documents for end users, see `SKILL.md` instead.)
+Conventions for AI agents developing Pagola itself. (For agents *using*
+Pagola to produce documents for end users, see `SKILL.md` instead.)
 
 ## What this repo is
 
 - **Product (v1, `main`):** HTML templates rendered to PDF by the
-  `blood-browser` binary. CLI `blood-pdf` is a native Blood binary
+  `blood-browser` binary. CLI `pagola` is a native Blood binary
   (`src/main.blood`, built with `blood build` — no Python/sh runtime),
   14 templates in `templates/`, examples in `examples/`, preview gallery in
   `gallery/`, design references in `references/`, brand assets in `brand/`,
   intro-video source and renders in `video/`.
 - **Skill packaging:** canonical skill assets live at the repo root
   (`SKILL.md`, `references/`, `gallery/`, `examples/INDEX.md`) and are
-  synced into the Claude plugin folder `plugins/blood-pdf/skills/blood-pdf/`
+  synced into the Claude plugin folder `plugins/pagola/skills/pagola/`
   by `scripts/sync-skill.sh`. Never edit the plugin copy by hand. The plugin
   manifests live in `.claude-plugin/marketplace.json` and
-  `plugins/blood-pdf/.claude-plugin/plugin.json`.
+  `plugins/pagola/.claude-plugin/plugin.json`.
 - **Research branches (do not merge without an explicit promotion decision):**
   `exp/canvas-bediz` (Canvas 2D via Bediz `PDFDocument`),
   `exp/html-blood-browser` (the promoted v1 foundation),
@@ -54,13 +54,13 @@ Rules:
 ```bash
 bash scripts/sync-skill.sh                 # sync SKILL.md/references/gallery/examples index into plugin copy
 for t in financial-report report proposal invoice quotation letter resume slides book certificate menu newsletter poster infographic; do
-  ./blood-pdf render "$t" --data "examples/$t.json" -o "examples/$t.pdf"
+  ./pagola render "$t" --data "examples/$t.json" -o "examples/$t.pdf"
 done
 python3 scripts/build_gallery.py           # rebuild gallery/ previews + overview.png (needs PyMuPDF + Pillow)
 scripts/preview.sh examples/financial-report.pdf /tmp/preview 110          # rasterise any PDF for QA
 blood test                                 # Blood unit tests (template engine, src/main_tests.blood)
-blood build --release -o blood-pdf         # build the CLI binary at repo root (gitignored)
-./blood-pdf doctor                         # engine presence + smoke render
+blood build --release -o pagola            # build the CLI binary at repo root (gitignored)
+./pagola doctor                            # engine presence + smoke render
 ```
 
 - Templates are escape-by-construction: the data engine HTML-escapes every
@@ -77,8 +77,8 @@ blood build --release -o blood-pdf         # build the CLI binary at repo root (
 ## Release process
 
 1. `bash scripts/package-release.sh` builds this platform's
-   `dist/blood-pdf-<version>-<os>-<arch>.tar.gz` (+ `.sha256`, native
-   binary from `blood build`) and `dist/blood-pdf-skill-<version>.zip`
+   `dist/pagola-pdf-<version>-<os>-<arch>.tar.gz` (+ `.sha256`, native
+   binary from `blood build`) and `dist/pagola-skill-<version>.zip`
    (+ `.sha256`) for Claude / agent skill upload.
 2. Commit, push `main`, tag `v<version>`, push the tag. The release
    workflow (`.github/workflows/release.yml`) builds the Linux x64/arm64

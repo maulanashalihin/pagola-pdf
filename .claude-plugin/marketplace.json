@@ -1,5 +1,5 @@
 {
-  "name": "blood-pdf",
+  "name": "pagola",
   "description": "Agent skill for producing polished, print-ready PDFs from HTML templates and JSON data with blood-browser.",
   "owner": {
     "name": "Maulana Shalihin",
@@ -7,13 +7,13 @@
   },
   "plugins": [
     {
-      "name": "blood-pdf",
-      "source": "./plugins/blood-pdf",
+      "name": "pagola",
+      "source": "./plugins/pagola",
       "description": "Produce polished, print-ready PDF documents: 14 templates across 7 paper classes, tested CSS recipes, craft rules with numbers, and a look-and-fix review rubric.",
       "author": {
         "name": "Maulana Shalihin"
       },
-      "homepage": "https://github.com/maulanashalihin/blood-pdf",
+      "homepage": "https://github.com/maulanashalihin/pagola-pdf",
       "category": "documents"
     }
   ]

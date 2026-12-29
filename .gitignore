@@ -9,5 +9,8 @@ node_modules/
 dist/
 /blood-pdf
 /blood-pdf.exe
+/pagola
+/pagola.exe
 
 .playwright-cli/
+__pycache__/

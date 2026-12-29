@@ -33,7 +33,7 @@ busy at the top. The built-in `book` cover is layout 01.
    subject sits where the layout expects and the title zone stays calm.
    The art must be 2:3 portrait, at least 1200×1800 px for A5 (1748×2480
    px, 300 dpi, for print).
-4. Fill the placeholders (`blood-pdf render cover.html --data data.json
+4. Fill the placeholders (`Pagola render cover.html --data data.json
    -o cover.pdf`).
 5. Adjust palette and title size to the book: see `../book-cover.md`,
    "Numbers". Keep the layout's alignment and hierarchy.

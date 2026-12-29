@@ -1,0 +1,523 @@
+{
+ "vo1": {
+  "text": "Beautiful documents used to take hours. Now they take one sentence. Meet Pagola.",
+  "orig_duration": 6.32,
+  "trimmed_duration": 6.32,
+  "duration": 5.65,
+  "tempo": 1.12,
+  "cuts": [],
+  "words": [
+   {
+    "word": "Beautiful",
+    "start": 0.0,
+    "end": 0.429
+   },
+   {
+    "word": "documents",
+    "start": 0.5,
+    "end": 1.0
+   },
+   {
+    "word": "used",
+    "start": 1.071,
+    "end": 1.214
+   },
+   {
+    "word": "to",
+    "start": 1.25,
+    "end": 1.286
+   },
+   {
+    "word": "take",
+    "start": 1.357,
+    "end": 1.571
+   },
+   {
+    "word": "hours.",
+    "start": 1.643,
+    "end": 2.5
+   },
+   {
+    "word": "Now",
+    "start": 2.571,
+    "end": 2.857
+   },
+   {
+    "word": "they",
+    "start": 2.929,
+    "end": 3.0
+   },
+   {
+    "word": "take",
+    "start": 3.071,
+    "end": 3.286
+   },
+   {
+    "word": "one",
+    "start": 3.357,
+    "end": 3.5
+   },
+   {
+    "word": "sentence.",
+    "start": 3.571,
+    "end": 4.357
+   },
+   {
+    "word": "Meet",
+    "start": 4.643,
+    "end": 4.857
+   },
+   {
+    "word": "Pagola.",
+    "start": 4.929,
+    "end": 5.643
+   }
+  ]
+ },
+ "vo2": {
+  "text": "Fourteen print-ready templates. Reports that win the room. Invoices that get paid. Decks, books, menus, certificates. Every format your business runs on.",
+  "orig_duration": 12.24,
+  "trimmed_duration": 12.178,
+  "duration": 10.88,
+  "tempo": 1.12,
+  "cuts": [
+   3.66,
+   0.06
+  ],
+  "words": [
+   {
+    "word": "Fourteen",
+    "start": 0.0,
+    "end": 0.571
+   },
+   {
+    "word": "print-ready",
+    "start": 0.643,
+    "end": 1.071
+   },
+   {
+    "word": "templates.",
+    "start": 1.143,
+    "end": 2.143
+   },
+   {
+    "word": "Reports",
+    "start": 2.214,
+    "end": 2.714
+   },
+   {
+    "word": "that",
+    "start": 2.786,
+    "end": 2.857
+   },
+   {
+    "word": "win",
+    "start": 2.929,
+    "end": 3.071
+   },
+   {
+    "word": "the",
+    "start": 3.143,
+    "end": 3.214
+   },
+   {
+    "word": "room.",
+    "start": 3.518,
+    "end": 3.911
+   },
+   {
+    "word": "Invoices",
+    "start": 3.946,
+    "end": 4.446
+   },
+   {
+    "word": "that",
+    "start": 4.518,
+    "end": 4.661
+   },
+   {
+    "word": "get",
+    "start": 4.732,
+    "end": 4.804
+   },
+   {
+    "word": "paid.",
+    "start": 4.875,
+    "end": 5.732
+   },
+   {
+    "word": "Decks,",
+    "start": 5.804,
+    "end": 6.339
+   },
+   {
+    "word": "books,",
+    "start": 6.375,
+    "end": 6.911
+   },
+   {
+    "word": "menus,",
+    "start": 6.946,
+    "end": 7.482
+   },
+   {
+    "word": "certificates.",
+    "start": 7.518,
+    "end": 8.554
+   },
+   {
+    "word": "Every",
+    "start": 8.589,
+    "end": 8.875
+   },
+   {
+    "word": "format",
+    "start": 8.946,
+    "end": 9.232
+   },
+   {
+    "word": "your",
+    "start": 9.304,
+    "end": 9.446
+   },
+   {
+    "word": "business",
+    "start": 9.518,
+    "end": 9.875
+   },
+   {
+    "word": "runs",
+    "start": 10.018,
+    "end": 10.161
+   },
+   {
+    "word": "on.",
+    "start": 10.232,
+    "end": 10.946
+   }
+  ]
+ },
+ "vo3": {
+  "text": "Most AI documents look like AI documents. This one looks designed.",
+  "orig_duration": 5.68,
+  "trimmed_duration": 5.68,
+  "duration": 5.08,
+  "tempo": 1.12,
+  "cuts": [],
+  "words": [
+   {
+    "word": "Most",
+    "start": 0.0,
+    "end": 0.286
+   },
+   {
+    "word": "AI",
+    "start": 0.357,
+    "end": 0.643
+   },
+   {
+    "word": "documents",
+    "start": 0.714,
+    "end": 1.214
+   },
+   {
+    "word": "look",
+    "start": 1.357,
+    "end": 1.5
+   },
+   {
+    "word": "like",
+    "start": 1.571,
+    "end": 1.714
+   },
+   {
+    "word": "AI",
+    "start": 1.786,
+    "end": 2.071
+   },
+   {
+    "word": "documents.",
+    "start": 2.357,
+    "end": 3.143
+   },
+   {
+    "word": "This",
+    "start": 3.25,
+    "end": 3.357
+   },
+   {
+    "word": "one",
+    "start": 3.429,
+    "end": 3.714
+   },
+   {
+    "word": "looks",
+    "start": 3.786,
+    "end": 3.929
+   },
+   {
+    "word": "designed.",
+    "start": 4.0,
+    "end": 5.071
+   }
+  ]
+ },
+ "vo4": {
+  "text": "Your agent fills the JSON. One command renders the PDF. And every page is checked before it reaches you.",
+  "orig_duration": 8.16,
+  "trimmed_duration": 7.938,
+  "duration": 7.093,
+  "tempo": 1.12,
+  "cuts": [
+   1.34,
+   0.22
+  ],
+  "words": [
+   {
+    "word": "Your",
+    "start": 0.0,
+    "end": 0.214
+   },
+   {
+    "word": "agent",
+    "start": 0.286,
+    "end": 0.643
+   },
+   {
+    "word": "fills",
+    "start": 0.714,
+    "end": 1.0
+   },
+   {
+    "word": "the",
+    "start": 1.071,
+    "end": 1.143
+   },
+   {
+    "word": "JSON.",
+    "start": 1.446,
+    "end": 1.982
+   },
+   {
+    "word": "One",
+    "start": 2.018,
+    "end": 2.161
+   },
+   {
+    "word": "command",
+    "start": 2.232,
+    "end": 2.589
+   },
+   {
+    "word": "renders",
+    "start": 2.661,
+    "end": 3.018
+   },
+   {
+    "word": "the",
+    "start": 3.089,
+    "end": 3.161
+   },
+   {
+    "word": "PDF.",
+    "start": 3.232,
+    "end": 4.196
+   },
+   {
+    "word": "And",
+    "start": 4.232,
+    "end": 4.375
+   },
+   {
+    "word": "every",
+    "start": 4.446,
+    "end": 4.732
+   },
+   {
+    "word": "page",
+    "start": 4.875,
+    "end": 5.018
+   },
+   {
+    "word": "is",
+    "start": 5.089,
+    "end": 5.232
+   },
+   {
+    "word": "checked",
+    "start": 5.411,
+    "end": 5.589
+   },
+   {
+    "word": "before",
+    "start": 5.661,
+    "end": 5.875
+   },
+   {
+    "word": "it",
+    "start": 5.946,
+    "end": 6.018
+   },
+   {
+    "word": "reaches",
+    "start": 6.054,
+    "end": 6.375
+   },
+   {
+    "word": "you.",
+    "start": 6.446,
+    "end": 7.161
+   }
+  ]
+ },
+ "vo5": {
+  "text": "One twenty-four megabyte binary. No frameworks, no toolchain. A full invoice, rendered in ten milliseconds.",
+  "orig_duration": 8.64,
+  "trimmed_duration": 8.64,
+  "duration": 7.728,
+  "tempo": 1.12,
+  "cuts": [],
+  "words": [
+   {
+    "word": "One",
+    "start": 0.0,
+    "end": 0.143
+   },
+   {
+    "word": "twenty-four",
+    "start": 0.286,
+    "end": 0.714
+   },
+   {
+    "word": "megabyte",
+    "start": 0.857,
+    "end": 1.214
+   },
+   {
+    "word": "binary.",
+    "start": 1.357,
+    "end": 2.143
+   },
+   {
+    "word": "No",
+    "start": 2.214,
+    "end": 2.286
+   },
+   {
+    "word": "frameworks,",
+    "start": 2.429,
+    "end": 3.214
+   },
+   {
+    "word": "no",
+    "start": 3.286,
+    "end": 3.357
+   },
+   {
+    "word": "toolchain.",
+    "start": 3.5,
+    "end": 4.429
+   },
+   {
+    "word": "A",
+    "start": 4.464,
+    "end": 4.5
+   },
+   {
+    "word": "full",
+    "start": 4.643,
+    "end": 4.786
+   },
+   {
+    "word": "invoice,",
+    "start": 4.929,
+    "end": 5.571
+   },
+   {
+    "word": "rendered",
+    "start": 5.643,
+    "end": 6.0
+   },
+   {
+    "word": "in",
+    "start": 6.071,
+    "end": 6.214
+   },
+   {
+    "word": "ten",
+    "start": 6.286,
+    "end": 6.429
+   },
+   {
+    "word": "milliseconds.",
+    "start": 6.5,
+    "end": 7.714
+   }
+  ]
+ },
+ "vo6": {
+  "text": "Pagola. From prompt to print. Free and open source, available now.",
+  "orig_duration": 5.6,
+  "trimmed_duration": 5.6,
+  "duration": 5.012,
+  "tempo": 1.12,
+  "cuts": [],
+  "words": [
+   {
+    "word": "Pagola.",
+    "start": 0.018,
+    "end": 0.732
+   },
+   {
+    "word": "From",
+    "start": 1.0,
+    "end": 1.071
+   },
+   {
+    "word": "prompt",
+    "start": 1.214,
+    "end": 1.571
+   },
+   {
+    "word": "to",
+    "start": 1.643,
+    "end": 1.714
+   },
+   {
+    "word": "print.",
+    "start": 1.786,
+    "end": 2.5
+   },
+   {
+    "word": "Free",
+    "start": 2.571,
+    "end": 2.857
+   },
+   {
+    "word": "and",
+    "start": 2.929,
+    "end": 3.0
+   },
+   {
+    "word": "open",
+    "start": 3.071,
+    "end": 3.286
+   },
+   {
+    "word": "source,",
+    "start": 3.429,
+    "end": 4.0
+   },
+   {
+    "word": "available",
+    "start": 4.214,
+    "end": 4.429
+   },
+   {
+    "word": "now.",
+    "start": 4.5,
+    "end": 5.0
+   }
+  ]
+ }
+}

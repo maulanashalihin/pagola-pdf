@@ -42,7 +42,7 @@ Assets live in `templates/assets/`:
   width: 175mm; opacity: 0.85;
 }
 ```
-`blood-pdf render` writes the rendered HTML beside the template, so
+`pagola render` writes the rendered HTML beside the template, so
 `assets/...` resolves automatically. If you copy a template to another
 folder, copy `assets/` beside it. Never use `file:///absolute` image paths
 in shared templates.

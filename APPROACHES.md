@@ -1,5 +1,7 @@
 # blood-pdf approach comparison
 
+> Historical research document (pre-0.10.0). The product is now **Pagola**; references to `blood-pdf` below are the former name.
+
 Empirical research results: three approaches were built as separate git
 branches, each producing the same financial report (PT Arus Nusantara Tbk,
 3 A4 pages, identical data & design to `RESEARCH.md`). Combined 9-renderer

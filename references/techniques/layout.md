@@ -32,7 +32,7 @@ All snippets assume the shared tokens:
 - Put two-part footers with `@bottom-left` (title, italic serif) and
   `@bottom-right` (`counter(page)`), as in `book`; suppress on the cover
   with `@page :first { @bottom-left { content: none } @bottom-right { content: none } }`.
-- Template paper hint: `<!-- blood-pdf:paper 297mm 210mm -->`; full-bleed
+- Template paper hint: `<!-- pagola:paper 297mm 210mm -->`; full-bleed
   documents set `@page { size: 297mm 210mm; margin: 0; }`.
 
 ## 2. Masthead: red mark + double ink rule

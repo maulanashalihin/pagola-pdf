@@ -86,7 +86,7 @@ for line in lines:
     y += 46
 
 tracked(d, (104, 994), "HTML TEMPLATES + JSON DATA · PRINT-READY PDF", font("sans_bold", 15), MUTED, 1.7)
-tracked(d, (104, 1022), "GITHUB.COM/MAULANASHALIHIN/BLOOD-PDF", font("sans_bold", 15), MUTED, 1.7)
+tracked(d, (104, 1022), "GITHUB.COM/MAULANASHALIHIN/PAGOLA-PDF", font("sans_bold", 15), MUTED, 1.7)
 
 # ---------- right grid: 14 templates + brand card ----------
 gx, gy = 642, 64

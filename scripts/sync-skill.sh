@@ -4,11 +4,11 @@
 #
 # usage: scripts/sync-skill.sh
 # CI check:
-#   scripts/sync-skill.sh && git diff --exit-code -- plugins/blood-pdf/skills/blood-pdf
+#   scripts/sync-skill.sh && git diff --exit-code -- plugins/pagola/skills/pagola
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-DST="$ROOT/plugins/blood-pdf/skills/blood-pdf"
+DST="$ROOT/plugins/pagola/skills/pagola"
 
 mkdir -p "$DST/examples"
 rm -rf "$DST/references" "$DST/gallery"

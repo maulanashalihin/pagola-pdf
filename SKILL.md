@@ -1,11 +1,11 @@
 ---
-name: blood-pdf
+name: pagola
 description: Produce polished, print-ready PDF documents from HTML templates + JSON data with the blood-browser engine — reports, proposals, invoices, quotations, formal letters, résumés, slides, books, certificates, menus, newsletters, posters, infographics, and freeform HTML-to-PDF. Use whenever the user asks to create, make, generate, design, convert, or export a PDF or print-ready document.
 ---
 
-# blood-pdf
+# Pagola
 
-blood-pdf turns an HTML template + JSON data into a PDF using `blood-browser`
+Pagola turns an HTML template + JSON data into a PDF using `blood-browser`
 (pinned 0.1.12). You — the agent — handle every technical step: setup, data
 preparation, rendering, visual QA, and delivery. The user only describes the
 document they want.
@@ -14,35 +14,35 @@ document they want.
 
 You execute setup yourself, non-interactively, and report the result. There
 is no installer script and no Python involved: everything is two native
-binaries — `blood-pdf` (this CLI) and the pinned `blood-browser` engine
+binaries — `pagola` (this CLI) and the pinned `blood-browser` engine
 (0.1.12) — plus plain-text templates/data. Do the steps with your native
 shell: bash on macOS/Linux, PowerShell on Windows. Run steps 2–4 in a
 single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
 `$work`/`$payload`/`$share`) do not persist between separate tool calls.
 
-1. Check first — do not reinstall a healthy toolchain. If `blood-pdf` is
-   on PATH, `blood-pdf version` shows the version pinned in this guide,
-   and `blood-pdf doctor` passes, the toolchain is already installed: skip
+1. Check first — do not reinstall a healthy toolchain. If `pagola` is
+   on PATH, `pagola version` shows the version pinned in this guide,
+   and `pagola doctor` passes, the toolchain is already installed: skip
    downloading/installing. Only confirm the skill is registered for your
    agent (step 4); if yours is missing, do step 4 from the installed share
    directory alone. Otherwise continue with step 2.
 2. Download and verify, both artifacts (stop and report on any checksum
    mismatch — never install unverified bytes). A pre-existing checkout of
-   this repo is equivalent for the blood-pdf payload: build it with the
-   Blood toolchain (`blood build --release -o blood-pdf`, adding `.exe`
+   this repo is equivalent for the Pagola payload: build it with the
+   Blood toolchain (`blood build --release -o pagola`, adding `.exe`
    on Windows) and skip its download.
 
-   blood-pdf release tarball (pick your platform row):
-   `blood-pdf-<version>-darwin-arm64.tar.gz` (macOS Apple Silicon),
-   `blood-pdf-<version>-linux-x64.tar.gz`,
-   `blood-pdf-<version>-linux-arm64.tar.gz`,
-   `blood-pdf-<version>-windows-x64.tar.gz` — each with a `.sha256` file
+   Pagola release tarball (pick your platform row):
+   `pagola-pdf-<version>-darwin-arm64.tar.gz` (macOS Apple Silicon),
+   `pagola-pdf-<version>-linux-x64.tar.gz`,
+   `pagola-pdf-<version>-linux-arm64.tar.gz`,
+   `pagola-pdf-<version>-windows-x64.tar.gz` — each with a `.sha256` file
    beside it in the same release.
 
    macOS/Linux (bash):
    ```bash
-   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.9.0
-   ASSET=blood-pdf-0.9.0-<platform>.tar.gz   # e.g. darwin-arm64, linux-x64, linux-arm64
+   REL=https://github.com/maulanashalihin/pagola-pdf/releases/download/v0.10.0
+   ASSET=pagola-pdf-0.10.0-<platform>.tar.gz   # e.g. darwin-arm64, linux-x64, linux-arm64
    WORK="$(mktemp -d)"
    curl -fsSL -o "$WORK/$ASSET" "$REL/$ASSET"
    curl -fsSL -o "$WORK/$ASSET.sha256" "$REL/$ASSET.sha256"
@@ -50,7 +50,7 @@ single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
    want="$(awk '{print $1}' "$WORK/$ASSET.sha256")"
    [ "$got" = "$want" ] || { echo "checksum mismatch — STOP"; exit 1; }
    tar -xzf "$WORK/$ASSET" -C "$WORK"
-   PAYLOAD="$(find "$WORK" -maxdepth 2 -name blood-pdf -type f -exec dirname {} \; | head -1)"
+   PAYLOAD="$(find "$WORK" -maxdepth 2 -name pagola -type f -exec dirname {} \; | head -1)"
    ```
    Engine (skip if `blood-browser version` already shows 0.1.12):
    ```bash
@@ -68,15 +68,15 @@ single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
 
    Windows (PowerShell):
    ```powershell
-   $rel = "https://github.com/maulanashalihin/blood-pdf/releases/download/v0.9.0"
-   $work = Join-Path $env:TEMP "blood-pdf-setup"; New-Item -ItemType Directory -Force $work | Out-Null
-   $asset = "blood-pdf-0.9.0-windows-x64.tar.gz"
+   $rel = "https://github.com/maulanashalihin/pagola-pdf/releases/download/v0.10.0"
+   $work = Join-Path $env:TEMP "pagola-setup"; New-Item -ItemType Directory -Force $work | Out-Null
+   $asset = "pagola-pdf-0.10.0-windows-x64.tar.gz"
    Invoke-WebRequest "$rel/$asset" -OutFile "$work\$asset"
    Invoke-WebRequest "$rel/$asset.sha256" -OutFile "$work\$asset.sha256"
    $want = ((Get-Content "$work\$asset.sha256") -split '\s+')[0]
    if ((Get-FileHash "$work\$asset" -Algorithm SHA256).Hash.ToLower() -ne $want) { throw "checksum mismatch" }
    tar -xzf "$work\$asset" -C $work
-   $payload = (Get-ChildItem $work -Recurse -Filter 'blood-pdf.exe' -File | Select-Object -First 1).DirectoryName
+   $payload = (Get-ChildItem $work -Recurse -Filter 'pagola.exe' -File | Select-Object -First 1).DirectoryName
    ```
    Engine (skip if `blood-browser version` already shows 0.1.12):
    ```powershell
@@ -91,9 +91,9 @@ single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
 
    macOS/Linux (bash):
    ```bash
-   BIN="$HOME/.local/bin"; SHARE="$HOME/.local/share/blood-pdf"
+   BIN="$HOME/.local/bin"; SHARE="$HOME/.local/share/pagola"
    mkdir -p "$BIN" "$SHARE"
-   cp "$PAYLOAD/blood-pdf" "$BIN/blood-pdf"; chmod +x "$BIN/blood-pdf"
+   cp "$PAYLOAD/pagola" "$BIN/pagola"; chmod +x "$BIN/pagola"
    command -v blood-browser >/dev/null || cp "$WORK/blood-browser" "$BIN/blood-browser"
    rm -rf "$SHARE/templates" "$SHARE/examples" "$SHARE/gallery" "$SHARE/references"
    for d in templates examples gallery references; do cp -R "$PAYLOAD/$d" "$SHARE/$d"; done
@@ -105,9 +105,9 @@ single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
 
    Windows (PowerShell): same layout under `$HOME\.local\...`:
    ```powershell
-   $bin = "$HOME\.local\bin"; $share = "$HOME\.local\share\blood-pdf"
+   $bin = "$HOME\.local\bin"; $share = "$HOME\.local\share\pagola"
    New-Item -ItemType Directory -Force $bin, $share | Out-Null
-   Copy-Item "$payload\blood-pdf.exe" "$bin\blood-pdf.exe" -Force
+   Copy-Item "$payload\pagola.exe" "$bin\pagola.exe" -Force
    if (-not (Get-Command blood-browser -ErrorAction SilentlyContinue)) { Copy-Item "$work\blood-browser.exe" "$bin\blood-browser.exe" }
    foreach ($d in 'templates','examples','gallery','references') { Remove-Item "$share\$d" -Recurse -Force -ErrorAction SilentlyContinue; Copy-Item "$payload\$d" "$share\$d" -Recurse -Force }
    Copy-Item "$payload\SKILL.md" "$share\SKILL.md" -Force
@@ -115,7 +115,7 @@ single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
    if ($p -notlike "*$bin*") { [Environment]::SetEnvironmentVariable('Path', "$p;$bin", 'User') }
    ```
    The User PATH change applies to new terminals; in this session invoke
-   `& "$bin\blood-pdf.exe"` by full path.
+   `& "$bin\pagola.exe"` by full path.
 
 4. Register the skill for detected agents, so future sessions load it
    automatically. For each candidate skills root whose parent config
@@ -124,12 +124,12 @@ single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
    `~/.agents/skills` — copy an assembled bundle (only these pieces) from
    the installed share directory:
    `SKILL.md`, `references/`, `gallery/`, and `examples/INDEX.md` (alone,
-   under `examples/`), into `<skills root>/blood-pdf/`. Bash loop:
+   under `examples/`), into `<skills root>/pagola/`. Bash loop:
    ```bash
    for root in "$HOME/.claude/skills" "$HOME/.config/opencode/skills" \
                "${CODEX_HOME:-$HOME/.codex}/skills" "$HOME/.agents/skills"; do
      [ -d "$(dirname "$root")" ] || continue
-     dest="$root/blood-pdf"; mkdir -p "$dest/examples"
+     dest="$root/pagola"; mkdir -p "$dest/examples"
      cp "$SHARE/SKILL.md" "$dest/SKILL.md"
      rm -rf "$dest/references" "$dest/gallery"
      cp -R "$SHARE/references" "$dest/references"; cp -R "$SHARE/gallery" "$dest/gallery"
@@ -142,7 +142,7 @@ single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
    if ($env:CODEX_HOME) { $candidates += Join-Path $env:CODEX_HOME 'skills' } else { $candidates += "$HOME\.codex\skills" }
    foreach ($root in $candidates) {
      if (-not (Test-Path (Split-Path $root -Parent))) { continue }
-     $dest = Join-Path $root 'blood-pdf'
+     $dest = Join-Path $root 'pagola'
      New-Item -ItemType Directory -Force (Join-Path $dest 'examples') | Out-Null
      Copy-Item "$share\SKILL.md" "$dest\SKILL.md" -Force
      Remove-Item (Join-Path $dest 'references') -Recurse -Force -ErrorAction SilentlyContinue
@@ -154,37 +154,37 @@ single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
    ```
    When no candidate exists, say so — the plugin/zip/manual registration
    below is the fallback.
-5. Verify: `blood-pdf doctor` must print `PASS engine` and
+5. Verify: `pagola doctor` must print `PASS engine` and
    `PASS smoke render`. On FAIL, report the doctor output as-is.
 6. Tell the user setup is done (or exactly what failed), including where
    the CLI and the registered skill landed.
 
 After setup, paths on disk (Windows: same layout under
-`%USERPROFILE%\.local\...`, CLI as `blood-pdf.exe`):
+`%USERPROFILE%\.local\...`, CLI as `pagola.exe`):
 
 ```
-~/.local/bin/blood-pdf                       CLI (native binary)
-~/.local/share/blood-pdf/templates/          HTML templates + assets/
-~/.local/share/blood-pdf/examples/           example JSON + rendered PDFs + INDEX.md
-~/.local/share/blood-pdf/gallery/            page previews + overview.png
-~/.local/share/blood-pdf/references/         craft, review, engine limits, recipes
-~/.local/share/blood-pdf/SKILL.md            this guide
-<agent skills dir>/blood-pdf/                registered skill (where detected)
+~/.local/bin/pagola                       CLI (native binary)
+~/.local/share/pagola/templates/          HTML templates + assets/
+~/.local/share/pagola/examples/           example JSON + rendered PDFs + INDEX.md
+~/.local/share/pagola/gallery/            page previews + overview.png
+~/.local/share/pagola/references/         craft, review, engine limits, recipes
+~/.local/share/pagola/SKILL.md            this guide
+<agent skills dir>/pagola/                registered skill (where detected)
 ```
 
 Uninstall (only when the user asks): delete the CLI binary in `<bin>`
-(`blood-pdf` / `blood-pdf.exe`), the whole `<share>` directory, and every
-registered `<skills root>/blood-pdf/`. Keep the `blood-browser` engine.
+(`pagola` / `pagola.exe`), the whole `<share>` directory, and every
+registered `<skills root>/pagola/`. Keep the `blood-browser` engine.
 
 This repo is also packaged as an agent skill (Claude plugin manifest under
-`.claude-plugin/` + `plugins/blood-pdf/`, and a zip release asset
-`blood-pdf-skill-<version>.zip`) for plugin/zip/manual registration.
+`.claude-plugin/` + `plugins/pagola/`, and a zip release asset
+`pagola-skill-<version>.zip`) for plugin/zip/manual registration.
 When working from the skill folder before setup, read `references/`,
 `gallery/`, and `examples/INDEX.md` relative to this file.
 
 ## Producing a PDF for the user
 
-1. **Pick a template.** Run `blood-pdf templates`; look at
+1. **Pick a template.** Run `pagola templates`; look at
    `gallery/overview.png` or `examples/INDEX.md` to choose visually. Read the
    template file (the `{{placeholders}}` are its schema) and the matching
    `examples/<name>.json` (complete filled sample). Never guess field names.
@@ -241,7 +241,7 @@ When working from the skill folder before setup, read `references/`,
   letters, CVs): fill data into the built-in template unchanged.
 - Bespoke requests (custom brand, different structure, different language,
   unusual length): copy the nearest template and edit its copy/CSS freely —
-  or write fresh HTML from scratch. `blood-pdf render` accepts any HTML path,
+  or write fresh HTML from scratch. `pagola render` accepts any HTML path,
   with or without `--data`.
 - Book covers: read `references/book-cover.md` before designing one (the
   `book` cover is layout 01). Choose ONE layout by eye from
@@ -336,7 +336,7 @@ Choose by document type:
   cover, front matter and body so body folios and the contents start at
   1 (see `references/interiors/INDEX.md`).
 - Certificate: **A4 landscape**; poster: **A3**; infographic: **A4**.
-- Built-in hints: `<!-- blood-pdf:paper … -->`; `financial-report`/`invoice`/`letter`
+- Built-in hints: `<!-- pagola:paper … -->`; `financial-report`/`invoice`/`letter`
   declare no locked size so `--paper Letter` works. For any other paper class
   or size, adapt the layout and QA-render it before delivering.
 
@@ -357,10 +357,10 @@ Choose by document type:
 - Empty arrays are valid but must exist. Missing keys fail before rendering
   and list **every** missing path at once — fix them in one pass.
 
-3. **Render:** `blood-pdf render <template> --data <data.json> -o <out.pdf>`
+3. **Render:** `pagola render <template> --data <data.json> -o <out.pdf>`
    - `--keep-html <path>` saves the substituted HTML for debugging.
    - `--paper Letter` / `"297mm 210mm"` overrides the template hint.
-   - `--engine <path>` overrides the binary; `blood-pdf doctor` checks health.
+   - `--engine <path>` overrides the binary; `pagola doctor` checks health.
 
 4. **Look-and-fix QA (required before reporting done):**
    - Rasterise every page, e.g. `scripts/preview.sh out.pdf /tmp/preview 110`
@@ -404,7 +404,7 @@ Full list with verified behaviour in `references/engine-limits.md`. Key ones:
   engine) or pass `--engine` / `BLOOD_BROWSER_BIN`.
 - `missing data for placeholder: ...` → add those keys to the JSON; the list
   is complete, so fix all at once.
-- `template not found: ...` → check spelling with `blood-pdf templates`, or
+- `template not found: ...` → check spelling with `pagola templates`, or
   pass a path to your own `.html`.
 - Content clipped on the right → a fixed width, negative margin, or oversized
   image exceeds the page margins; check the template width and padding.

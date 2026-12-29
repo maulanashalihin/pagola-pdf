@@ -1,6 +1,6 @@
 # Engine notes & limits (blood-browser 0.1.12)
 
-blood-pdf renders templates with `blood-browser pdf` (pinned 0.1.12; 0.1.1
+Pagola renders templates with `blood-browser pdf` (pinned 0.1.12; 0.1.1
 produces pixel-identical output on the built-in templates). It is a CSS
 subset engine, not Chromium. These capabilities were verified by rendering
 test files; respect them or a template will silently degrade.
@@ -10,7 +10,7 @@ test files; respect them or a template will silently degrade.
 - `@page` margins and margin boxes (`@bottom-center`, `@bottom-left`,
   `@bottom-right`) with `counter(page)`, `counter(pages)`, literal strings,
   font-family, font-size, color, letter-spacing.
-- `@page { size: A4 | A5 | 297mm 210mm }` and `<!-- blood-pdf:paper ... -->`
+- `@page { size: A4 | A5 | 297mm 210mm }` and `<!-- pagola:paper ... -->`
   hints (CLI `--paper` overrides the hint; template `@page` margins win over
   the CLI default `--margin`).
 - Flexbox rows and columns with `flex: 1`, fixed widths, margins, `flex:none`,
@@ -60,7 +60,7 @@ test files; respect them or a template will silently degrade.
 
 ## Rendering pipeline facts
 
-- `blood-pdf render` writes the substituted HTML to a temporary
+- `pagola render` writes the substituted HTML to a temporary
   `*.rendered.html` file **beside the template** so relative `assets/...`
   paths resolve, then calls:
   `blood-browser pdf --paper <size> --print-background --margin <...> -o out.pdf file://...`
@@ -72,7 +72,7 @@ test files; respect them or a template will silently degrade.
   `&`, or quotes simply include them in JSON.
 - Data formatting (currency separators, decimals, dates) is the JSON's
   responsibility; templates print values verbatim.
-- Engine version is baked into the output message; `blood-pdf doctor`
+- Engine version is baked into the output message; `pagola doctor`
   checks engine presence plus a smoke PDF render.
 - Re-run a visual check after changing engine versions; the pinned 0.1.12
   matches 0.1.1 pixel-for-pixel on all 14 built-in templates' examples.
@@ -115,8 +115,8 @@ For a true edge-to-edge cover, render it separately and merge:
    and whose cover section is exactly `148mm x 210mm` (the full page),
    with the same `{{book.*}}` placeholders if you like.
 2. Render body and cover separately:
-   `blood-pdf render cover.html --data data.json -o cover.pdf` and
-   `blood-pdf render book.html --data data.json -o body.pdf` (the body
+   `pagola render cover.html --data data.json -o cover.pdf` and
+   `pagola render book.html --data data.json -o body.pdf` (the body
    template without its cover section).
 3. Merge in order: `pdfunite cover.pdf body.pdf out.pdf`
    (poppler's `pdfunite`, or PyMuPDF `insert_pdf`).

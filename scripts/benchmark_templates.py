@@ -2,15 +2,15 @@
 """Benchmark the shipped templates across HTML engines on identical input.
 
 Every HTML engine receives the *same* filled HTML file, produced once by
-`blood-pdf render <template> --data examples/<template>.json --keep-html`.
+`pagola render <template> --data examples/<template>.json --keep-html`.
 Each engine runs its own native backend — no Python engine is routed through
-blood-pdf/blood-browser:
-    blood-pdf  → Blood binary + blood-browser engine
+pagola/blood-browser:
+    pagola  → Blood binary + blood-browser engine
     weasyprint → WeasyPrint CLI (HTML/CSS)
     xhtml2pdf  → xhtml2pdf (HTML → ReportLab)
     chromium   → Chromium via Playwright (headless shell)
 
-Maintainer tool. Needs `blood-pdf` on PATH (or ~/.local/bin), `weasyprint`,
+Maintainer tool. Needs `pagola` on PATH (or ~/.local/bin), `weasyprint`,
 and a Python with `xhtml2pdf`, `reportlab`, `playwright` (+ its Chromium
 build), `pypdf`, and optionally `psutil` installed (the research venv under
 financial-report/.venv qualifies). Run on macOS for the /usr/bin/time -l
@@ -64,12 +64,12 @@ TIME_L = Path("/usr/bin/time")
 MAX_RSS_RE = re.compile(r"maximum resident set size")
 
 
-def which_blood_pdf() -> str:
-    found = shutil.which("blood-pdf")
+def which_pagola() -> str:
+    found = shutil.which("pagola")
     if found:
         return found
-    local = Path.home() / ".local/bin/blood-pdf"
-    return str(local) if local.exists() else "blood-pdf"
+    local = Path.home() / ".local/bin/pagola"
+    return str(local) if local.exists() else "pagola"
 
 
 def run(cmd: list[str], stdout=subprocess.DEVNULL) -> subprocess.CompletedProcess:
@@ -130,11 +130,11 @@ def main() -> int:
     args = parser.parse_args()
 
     python = args.python
-    tmp = Path(tempfile.mkdtemp(prefix="blood-pdf-bench-"))
+    tmp = Path(tempfile.mkdtemp(prefix="pagola-bench-"))
     (tmp / "xhtml2pdf_runner.py").write_text(XHTML2PDF_RUNNER, encoding="utf-8")
     (tmp / "chromium_runner.py").write_text(CHROMIUM_RUNNER, encoding="utf-8")
-    blood = which_blood_pdf()
-    engines = ["blood-pdf", "xhtml2pdf", "chromium", "weasyprint"]
+    blood = which_pagola()
+    engines = ["pagola", "xhtml2pdf", "chromium", "weasyprint"]
 
     try:
         for template in args.templates:
@@ -146,7 +146,7 @@ def main() -> int:
             if assets.exists() and not (tmp / "assets").exists():
                 os.symlink(assets, tmp / "assets")
             cmds = {
-                "blood-pdf": [blood, "render", template, "--data",
+                "pagola": [blood, "render", template, "--data",
                               f"examples/{template}.json", "-o",
                               str(tmp / f"{template}-blood.pdf")],
                 "weasyprint": ["weasyprint", str(html), str(tmp / f"{template}-weasy.pdf")],
@@ -156,7 +156,7 @@ def main() -> int:
                              str(tmp / f"{template}-chromium.pdf")],
             }
             out_paths = {
-                "blood-pdf": tmp / f"{template}-blood.pdf",
+                "pagola": tmp / f"{template}-blood.pdf",
                 "weasyprint": tmp / f"{template}-weasy.pdf",
                 "xhtml2pdf": tmp / f"{template}-xhtml.pdf",
                 "chromium": tmp / f"{template}-chromium.pdf",

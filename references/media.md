@@ -51,7 +51,7 @@ Do this instead of waiting for a photo to appear on the shelf.
    | Pixabay | `https://pixabay.com/images/search/<query>/` | `?orientation=vertical` |
    | Openverse | `https://openverse.org/search/image?q=<query>` | filter "Tall" |
 
-**Search with `blood-browser` (already installed with blood-pdf):** you do
+**Search with `blood-browser` (already installed with Pagola):** you do
 not need a separate browser. `blood-browser` opens the stock search page
 and returns its links as JSON — photo pages include their alt description:
 

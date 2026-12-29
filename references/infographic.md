@@ -92,10 +92,10 @@ to `pulse`, `hero`, `bars` or `timeline`.
 ### 5. Render and check
 
 ```bash
-blood-pdf render infographic --data data.json -o infographic.pdf
+pagola render infographic --data data.json -o infographic.pdf
 # data.json selects the model: "layout": "pulse" | "hero" | "bars" | "timeline"
 # or a copied standalone layout:
-blood-pdf render infographic.html --data data.json -o infographic.pdf
+pagola render infographic.html --data data.json -o infographic.pdf
 ```
 
 Check the PDF is exactly one A4 page. Recompute every percentage and

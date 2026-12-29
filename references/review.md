@@ -7,7 +7,7 @@ PDF pages into images and look at them properly before reporting done.
 
 1. Render the PDF with the CLI:
    ```bash
-   blood-pdf render <template> --data <data.json> -o out.pdf
+   pagola render <template> --data <data.json> -o out.pdf
    ```
 2. Rasterise every page to PNG in a scratch folder using whatever is on the
    machine — in order of preference:

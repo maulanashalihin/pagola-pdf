@@ -1,4 +1,4 @@
-// Draw the blood-pdf README hero banner (light + dark) with Bediz.
+// Draw the Pagola README hero banner (light + dark) with Bediz.
 // https://github.com/code-a-man/bediz
 //
 // Usage:
@@ -23,7 +23,7 @@ const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'brand'))
 
 const FONT_URL =
   'https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf'
-const FONT_PATH = process.env.INTER_FONT_PATH || path.join(os.tmpdir(), 'blood-pdf-Inter-var.ttf')
+const FONT_PATH = process.env.INTER_FONT_PATH || path.join(os.tmpdir(), 'pagola-Inter-var.ttf')
 
 async function ensureFont() {
   if (!existsSync(FONT_PATH)) {
@@ -92,10 +92,11 @@ async function drawBanner(themeName) {
 
   // ---- left editorial block ----
   const lockup = await loadImage(await readFile(path.join(ROOT, t.lockup)))
-  const lw = 610
+  // logo.svg is 378.9x128.1 with 4px padding; PNG is 1800x609 with 19px padding.
+  const lw = 480
   const lh = (lw * lockup.height) / lockup.width
-  const lx = 84 - (14 / 661.5) * lw
-  const ly = 54 - (14 / 138) * lh
+  const lx = 88 - (19 / 1800) * lw
+  const ly = 38 - (19 / 609) * lh
   ctx.drawImage(lockup, lx, ly, lw, lh)
 
   ctx.textBaseline = 'alphabetic'

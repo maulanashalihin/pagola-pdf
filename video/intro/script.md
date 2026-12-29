@@ -1,59 +1,61 @@
 # Intro video script (English)
 
-**Format:** 1920×1080, 30 fps, 44.90 s, English voiceover.
-**Voice:** ElevenLabs CLI 1.21.0 · model `eleven_v4` · voice **Bian — Neutral, Calm and Clear** (`1k39YpzqXZn52BgyLyGO`) · output `mp3_44100_128` with `text-to-speech convert_with_timestamps` for word-level timing.
-**Mix:** six clips delayed to scene offsets, `loudnorm=I=-16:TP=-1.5:LRA=7`, peak −1.8 dB (AAC stereo 48 kHz).
-**Graphics:** Arteria — `scene.json` in this folder; template cards baked from `gallery/*.png`.
+**Format:** 1920×1080, 30 fps, 50.00 s, English voiceover.
+**Voice:** ElevenLabs CLI 1.21.0 · model `eleven_v4` · voice **George — Warm, Captivating Storyteller** (`JBFqnCBsd6RMkjVDRZzb`) · stability 0.38, similarity 0.8, style 0.45, speaker boost on, speed 0.97 · raw `mp3_44100_128` + `convert_with_timestamps` word alignment · pauses > 0.34 s trimmed, `atempo=1.12`, 48 kHz.
+**Music:** "Your Breath" — Eugenio Mininni (Mixkit track 634, Mixkit Stock Music Free License); 50 s cut from 0.44 s of the source, fade in 0.12 s, fade out `st=45.6 d=4.3`, pre-gain −9.8 dB, ducked 5 dB under the voiceover.
+**Mix:** voiceover normalised to −17.1 LUFS (`alimiter` −4.5 dBFS), final mix **−16.0 LUFS**, peak **−1.8 dBFS** (AAC stereo 48 kHz).
+**Graphics:** Arteria — `scene.json` in this folder; 14 template cards + freeform card baked from `gallery/*.png`.
 
 ## Narration and timing
 
 | # | Scene | Scene start | VO start | Clip length | Narration |
 |---|---|---|---|---|---|
-| 1 | `open` | 0.00 | 0.35 | 5.84 s | Meet Blood PDF. Describe the document you need, and your AI agent does the rest. |
-| 2 | `library` | 6.45 | 7.00 | 9.28 s | Thirteen print-ready templates. From financial reports and proposals, to invoices, slides, books, certificates, menus, and posters. |
-| 3 | `cursor` | 16.60 | 17.10 | 5.52 s | Each one art-directed: ink and hairlines, with a single stroke of blood red. |
-| 4 | `workflow` | 22.90 | 23.45 | 6.56 s | Your agent fills a plain JSON file, renders with one command, and checks every page before you see it. |
-| 5 | `engine` | 30.30 | 30.85 | 7.76 s | No browser. No Node. A single twenty-four megabyte engine. Beautiful PDFs in milliseconds. |
-| 6 | `close` | 38.90 | 39.45 | 3.44 s | Blood PDF. The document, done. |
+| 1 | `open` | 0.00 | 0.40 | 5.65 s | Beautiful documents used to take hours. Now they take one sentence. Meet Pagola. |
+| 2 | `library` | 7.00 | 7.40 | 10.88 s | Fourteen print-ready templates. Reports that win the room. Invoices that get paid. Decks, books, menus, certificates. Every format your business runs on. |
+| 3 | `cursor` | 19.50 | 19.80 | 5.08 s | Most AI documents look like AI documents. This one looks designed. |
+| 4 | `workflow` | 25.50 | 25.80 | 7.09 s | Your agent fills the JSON. One command renders the PDF. And every page is checked before it reaches you. |
+| 5 | `engine` | 33.50 | 33.80 | 7.73 s | One twenty-four megabyte binary. No frameworks, no toolchain. A full invoice, rendered in ten milliseconds. |
+| 6 | `close` | 42.00 | 42.50 | 5.01 s | Pagola. From prompt to print. Free and open source, available now. |
 
-## Word timings from ElevenLabs (seconds from clip start)
+## Word timings from ElevenLabs (seconds from clip start, post-tempo)
 
-- **VO1:** Meet@0.00 Blood@0.40 PDF.@0.80 · Describe@1.92 the@2.36 document@2.48 you@2.96 need,@3.12 · and@3.76 your@3.92 AI@4.08 agent@4.48 does@4.96 the@5.20 rest.@5.28
-- **VO2:** Thirteen@0.00 print-ready@0.64 templates.@1.20 · From@2.24 financial@2.48 reports@3.12 and@3.40 proposals,@3.52 · to@4.44 invoices,@4.56 slides,@5.44 books,@6.24 certificates,@6.92 menus,@7.76 and@8.40 posters.@8.56
-- **VO3:** Each@0.00 one@0.40 art-directed:@0.64 · ink@2.00 and@2.24 hairlines,@2.40 · with@3.36 a@3.52 single@3.68 stroke@4.08 of@4.56 blood@4.72 red.@5.04
-- **VO4:** Your@0.00 agent@0.40 fills@0.64 a@0.92 plain@1.04 JSON@1.36 file,@1.84 · renders@2.56 with@3.04 one@3.20 command,@3.44 · and@4.16 checks@4.44 every@4.72 page@5.12 before@5.52 you@5.84 see@6.00 it.@6.28
-- **VO5:** No@0.00 browser.@0.32 · No@1.36 Node.@1.60 · A@2.40 single@2.56 twenty-four@3.04 megabyte@3.60 engine.@4.16 · Beautiful@5.12 PDFs@5.68 in@6.56 milliseconds.@6.72
-- **VO6:** Blood@0.00 PDF.@0.56 · The@1.76 document,@1.84 done.@2.88
+- **VO1 (open):** Beautiful@0.00 documents@0.50 used@1.07 to@1.25 take@1.36 hours.@1.64 Now@2.57 they@2.93 take@3.07 one@3.36 sentence.@3.57 Meet@4.64 Pagola.@4.93
+- **VO2 (library):** Fourteen@0.00 print-ready@0.64 templates.@1.14 Reports@2.21 that@2.79 win@2.93 the@3.14 room.@3.52 Invoices@3.95 that@4.52 get@4.73 paid.@4.88 Decks,@5.80 books,@6.38 menus,@6.95 certificates.@7.52 Every@8.59 format@8.95 your@9.30 business@9.52 runs@10.02 on.@10.23
+- **VO3 (cursor):** Most@0.00 AI@0.36 documents@0.71 look@1.36 like@1.57 AI@1.79 documents.@2.36 This@3.25 one@3.43 looks@3.79 designed.@4.00
+- **VO4 (workflow):** Your@0.00 agent@0.29 fills@0.71 the@1.07 JSON.@1.45 One@2.02 command@2.23 renders@2.66 the@3.09 PDF.@3.23 And@4.23 every@4.45 page@4.88 is@5.09 checked@5.41 before@5.66 it@5.95 reaches@6.05 you.@6.45
+- **VO5 (engine):** One@0.00 twenty-four@0.29 megabyte@0.86 binary.@1.36 No@2.21 frameworks,@2.43 no@3.29 toolchain.@3.50 A@4.46 full@4.64 invoice,@4.93 rendered@5.64 in@6.07 ten@6.29 milliseconds.@6.50
+- **VO6 (close):** Pagola.@0.02 From@1.00 prompt@1.21 to@1.64 print.@1.79 Free@2.57 and@2.93 open@3.07 source,@3.43 available@4.21 now.@4.50
 
-## Regenerate voice
+## Voiceover notes
+
+- Raw clips: `vo/vo1.mp3` … `vo/vo6.mp3`; processed word manifest: `vo/words.json`.
+- For the Pagola rebrand VO1 (“Meet Pagola.”) and VO2 (“Fourteen …”) were regenerated with the same voice/settings; VO6 reuses **“Pagola.”** from the new VO1 joined to the existing “From prompt to print. Free and open source, available now.” tail (same voice, same settings) after the ElevenLabs character quota ran out. Replace `vo/vo6.mp3` with a single fresh take and re-run the processing when quota allows.
+- Generation command:
 
 ```bash
 elevenlabs text-to-speech convert_with_timestamps \
-  --text "Meet Blood PDF. Describe the document you need, and your AI agent does the rest." \
-  --voice-id 1k39YpzqXZn52BgyLyGO --model-id eleven_v4 \
+  --text "Pagola. From prompt to print. Free and open source, available now." \
+  --voice-id JBFqnCBsd6RMkjVDRZzb --model-id eleven_v4 \
+  --voice-settings.stability 0.38 --voice-settings.similarity-boost 0.8 \
+  --voice-settings.style 0.45 --voice-settings.use-speaker-boost true \
+  --voice-settings.speed 0.97 \
   --output-format mp3_44100_128 --format json
 ```
 
 Decode `audio_base64` from the JSON response to an MP3 and use
-`normalized_alignment.character_start_times_seconds` for timing. The six
-raw clips are in `vo/vo1..6.mp3`.
+`normalized_alignment` for timing; trim gaps > 0.34 s, apply `atempo=1.12`
+and resample to 48 kHz. Voice offsets in ms: vo1 400, vo2 7400, vo3 19800,
+vo4 25800, vo5 33800, vo6 42500.
 
-## Mix voiceover (ffmpeg)
+## On-screen facts
 
-Offsets in ms: vo1 350, vo2 7000, vo3 17100, vo4 23450, vo5 30850, vo6 39450.
-
-```bash
-ffmpeg -y -i vo/vo1.mp3 -i vo/vo2.mp3 -i vo/vo3.mp3 -i vo/vo4.mp3 -i vo/vo5.mp3 -i vo/vo6.mp3 \
-  -filter_complex "[0:a]aresample=48000,adelay=350|350[a0];[1:a]aresample=48000,adelay=7000|7000[a1];[2:a]aresample=48000,adelay=17100|17100[a2];[3:a]aresample=48000,adelay=23450|23450[a3];[4:a]aresample=48000,adelay=30850|30850[a4];[5:a]aresample=48000,adelay=39450|39450[a5];[a0][a1][a2][a3][a4][a5]amix=inputs=6:normalize=0,apad=whole_dur=44.9,atrim=0:44.9,loudnorm=I=-16:TP=-1.5:LRA=7,afade=t=out:st=44.55:d=0.35[out]" \
-  -map "[out]" -ar 48000 -ac 2 -c:a libmp3lame -b:a 192k audio/voiceover.mp3
-```
+`blood-browser` 0.1.12 is a ~24 MB single binary (CLI 0.6 MB) and the invoice
+example renders in 0.01 s on this machine (pagola 0.10.0).
 
 ## Render
 
 ```bash
 arteria check scene.json
-arteria render scene.json -o ../blood-pdf-intro.mp4 --crf 18 --preset medium
+arteria render scene.json -o /tmp/pagola-intro.mp4 --crf 18 --preset medium
+ffmpeg -y -i /tmp/pagola-intro.mp4 -c copy -movflags +faststart ../pagola-intro.mp4
 ```
-
-On-screen facts are real: `blood-browser` 0.1.12 is a ~24 MB single binary and
-the invoice example renders in 0.01 s on this machine (`blood-pdf` 0.6.x).

@@ -1,6 +1,6 @@
 name: Release binaries
 
-# Builds per-platform blood-pdf tarballs on native runners and attaches
+# Builds per-platform Pagola tarballs on native runners and attaches
 # them (with SHA-256) to the GitHub release for the tag. The macOS
 # tarball + skill zip are built locally by scripts/package-release.sh
 # and uploaded by the maintainer (macOS runners queue too long here).
@@ -36,17 +36,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           ver="${GITHUB_REF_NAME#v}"
-          pkg="blood-pdf-${ver}-linux-x64"
+          pkg="pagola-pdf-${ver}-linux-x64"
           stage="$RUNNER_TEMP/stage/$pkg"
           mkdir -p "$stage"
-          blood build --release -o "$stage/blood-pdf" blood_pdf.main
+          blood build --release -o "$stage/pagola" pagola.main
           cp -R templates examples gallery references brand SKILL.md README.md LICENSE CHANGELOG.md SECURITY.md VERSION "$stage/"
           [ -d video ] && cp -R video "$stage/" || true
           mkdir -p dist
           tar -czf "dist/${pkg}.tar.gz" -C "$RUNNER_TEMP/stage" "$pkg"
           (cd dist && sha256sum "${pkg}.tar.gz" > "${pkg}.tar.gz.sha256")
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
-            || gh release create "$GITHUB_REF_NAME" --title "blood-pdf $GITHUB_REF_NAME" --target "$GITHUB_SHA" || true
+            || gh release create "$GITHUB_REF_NAME" --title "Pagola $GITHUB_REF_NAME" --target "$GITHUB_SHA" || true
           gh release upload "$GITHUB_REF_NAME" dist/* --clobber
 
   linux-arm64:
@@ -73,17 +73,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           ver="${GITHUB_REF_NAME#v}"
-          pkg="blood-pdf-${ver}-linux-arm64"
+          pkg="pagola-pdf-${ver}-linux-arm64"
           stage="$RUNNER_TEMP/stage/$pkg"
           mkdir -p "$stage"
-          blood build --release -o "$stage/blood-pdf" blood_pdf.main
+          blood build --release -o "$stage/pagola" pagola.main
           cp -R templates examples gallery references brand SKILL.md README.md LICENSE CHANGELOG.md SECURITY.md VERSION "$stage/"
           [ -d video ] && cp -R video "$stage/" || true
           mkdir -p dist
           tar -czf "dist/${pkg}.tar.gz" -C "$RUNNER_TEMP/stage" "$pkg"
           (cd dist && sha256sum "${pkg}.tar.gz" > "${pkg}.tar.gz.sha256")
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
-            || gh release create "$GITHUB_REF_NAME" --title "blood-pdf $GITHUB_REF_NAME" --target "$GITHUB_SHA" || true
+            || gh release create "$GITHUB_REF_NAME" --title "Pagola $GITHUB_REF_NAME" --target "$GITHUB_SHA" || true
           gh release upload "$GITHUB_REF_NAME" dist/* --clobber
 
   windows-x64:
@@ -113,11 +113,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $ver = $env:GITHUB_REF_NAME -replace '^v', ''
-          $pkg = "blood-pdf-$ver-windows-x64"
+          $pkg = "pagola-pdf-$ver-windows-x64"
           $stageRoot = Join-Path $env:RUNNER_TEMP 'stage'
           $stage = Join-Path $stageRoot $pkg
           New-Item -ItemType Directory -Force $stage | Out-Null
-          blood build --release -o (Join-Path $stage 'blood-pdf.exe') blood_pdf.main
+          blood build --release -o (Join-Path $stage 'pagola.exe') pagola.main
           if ($LASTEXITCODE -ne 0) { throw "blood build failed: $LASTEXITCODE" }
           foreach ($d in 'templates','examples','gallery','references','brand') { Copy-Item $d (Join-Path $stage $d) -Recurse }
           foreach ($f in 'SKILL.md','README.md','LICENSE','CHANGELOG.md','SECURITY.md','VERSION') { Copy-Item $f (Join-Path $stage $f) }
@@ -127,6 +127,6 @@ jobs:
           $hash = (Get-FileHash "dist\$pkg.tar.gz" -Algorithm SHA256).Hash.ToLower()
           Set-Content "dist\$pkg.tar.gz.sha256" "$hash  $pkg.tar.gz"
           gh release view $env:GITHUB_REF_NAME *> $null
-          if ($LASTEXITCODE -ne 0) { gh release create $env:GITHUB_REF_NAME --title "blood-pdf $env:GITHUB_REF_NAME" --target $env:GITHUB_SHA }
+          if ($LASTEXITCODE -ne 0) { gh release create $env:GITHUB_REF_NAME --title "Pagola $env:GITHUB_REF_NAME" --target $env:GITHUB_SHA }
           gh release upload $env:GITHUB_REF_NAME dist/* --clobber
           if ($LASTEXITCODE -ne 0) { throw "release upload failed: $LASTEXITCODE" }

@@ -79,7 +79,7 @@ epigraph, either use an excerpt from the book or delete the epigraph
 
 ```bash
 # 1. body first — its counter starts at 1, so folios and TOC agree
-blood-pdf render body.html --data data.json -o body.pdf
+pagola render body.html --data data.json -o body.pdf
 
 # 2. find where each chapter starts (body page number = PDF page)
 PAGES=$(pdfinfo body.pdf | awk '/^Pages:/ {print $2}')
@@ -89,8 +89,8 @@ done
 # write those numbers into contents[].page, then render the front:
 
 # 3. front matter and cover (the cover comes from ../covers/, rendered separately)
-blood-pdf render front.html --data data.json -o front.pdf
-blood-pdf render cover.html --data data.json -o cover.pdf
+pagola render front.html --data data.json -o front.pdf
+pagola render cover.html --data data.json -o cover.pdf
 
 # 4. merge in reading order
 pdfunite cover.pdf front.pdf body.pdf final.pdf

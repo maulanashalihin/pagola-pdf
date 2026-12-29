@@ -58,7 +58,7 @@ plate). In order of preference:
 3. **Search a free stock photo** — follow `media.md` §1: write a
    shot list from the layout's calm zone, search 3–5 concrete queries with
    the portrait filter — `blood-browser links "<search URL>" --json` lists
-   photo pages with descriptions (it ships with blood-pdf) — shortlist by
+   photo pages with descriptions (it ships with Pagola) — shortlist by
    eye (`media-sheet.jpg`), check licence + resolution, download
    full size into `assets/`.
 4. **Open-license / public-domain illustration** — `media.md` §5:
@@ -91,8 +91,8 @@ Render the cover as its own one-page HTML (`@page { size: A5; margin: 0 }`,
 `148mm × 210mm` cover block), render the book body separately, and merge:
 
 ```bash
-blood-pdf render cover.html --data data.json -o cover.pdf
-blood-pdf render book-body.html --data data.json -o body.pdf
+pagola render cover.html --data data.json -o cover.pdf
+pagola render book-body.html --data data.json -o body.pdf
 pdfunite cover.pdf body.pdf final.pdf
 ```
 

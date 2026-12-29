@@ -22,6 +22,7 @@ TARGETS = {
     "mark-dark": 512,
     "wordmark": 1400,
     "wordmark-dark": 1400,
+    "icon": 1024,
 }
 
 
