@@ -2169,7 +2169,7 @@
         },
         {
           "type": "text",
-          "text": "THE ENGINE",
+          "text": "THE BINARY",
           "font": "mono",
           "size": 26,
           "color": "#c8102e",
@@ -2187,7 +2187,7 @@
         },
         {
           "type": "text",
-          "text": "One engine.",
+          "text": "One binary.",
           "font": "flex",
           "size": 104,
           "color": "#1b1215",
@@ -2215,7 +2215,7 @@
           "weight": 830,
           "anchor": "left",
           "letterSpacing": -0.025,
-          "start": 2.45,
+          "start": 2.72,
           "enter": {
             "type": "rise",
             "by": "word",
@@ -2269,8 +2269,8 @@
                 0
               ],
               [
-                1.32,
-                24,
+                1.62,
+                600,
                 "out-expo"
               ]
             ]
@@ -2278,16 +2278,16 @@
         },
         {
           "type": "text",
-          "text": "MB",
+          "text": "KB",
           "font": "flex",
           "size": 108,
           "color": "#c8102e",
-          "x": 1404,
+          "x": 1632,
           "y": 404,
           "weight": 850,
           "anchor": "left",
           "letterSpacing": -0.02,
-          "start": 1.56,
+          "start": 1.72,
           "enter": {
             "type": "up",
             "duration": 0.35,
@@ -2296,7 +2296,7 @@
         },
         {
           "type": "text",
-          "text": "single binary  \u00b7  blood-browser 0.1.12",
+          "text": "pagola CLI  \u00b7  native Blood binary",
           "font": "flex",
           "size": 33,
           "color": "#7d626a",
@@ -2305,7 +2305,7 @@
           "weight": 560,
           "anchor": "left",
           "letterSpacing": 0.01,
-          "start": 1.92,
+          "start": 2.02,
           "enter": {
             "type": "up",
             "duration": 0.4,
@@ -2323,11 +2323,11 @@
           "animate": {
             "w": [
               [
-                4.0,
+                4.55,
                 0
               ],
               [
-                4.56,
+                5.11,
                 1712,
                 "out-expo"
               ]
@@ -2345,7 +2345,7 @@
           "weight": 860,
           "anchor": "left",
           "letterSpacing": -0.035,
-          "start": 4.76,
+          "start": 5.35,
           "enter": {
             "type": "rise",
             "by": "char",
@@ -2363,7 +2363,7 @@
           "y": 898,
           "weight": 540,
           "anchor": "left",
-          "start": 5.22,
+          "start": 5.81,
           "check": false,
           "enter": {
             "type": "up",
@@ -2382,7 +2382,7 @@
           "weight": 760,
           "anchor": "left",
           "letterSpacing": -0.02,
-          "start": 5.42,
+          "start": 6.1,
           "enter": {
             "type": "rise",
             "by": "word",
@@ -2410,7 +2410,7 @@
           "weight": 760,
           "anchor": "left",
           "letterSpacing": -0.02,
-          "start": 6.5,
+          "start": 7.25,
           "enter": {
             "type": "rise",
             "by": "word",

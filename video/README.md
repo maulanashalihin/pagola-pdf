@@ -23,7 +23,7 @@ Encoded with ffmpeg.
 | 2 | `library` | 7.00 | 12.50 | 7.40 | Count to **14**; 14 template cards + "or your own HTML" (5×3 wall); "14 art directions · 7 paper classes" checklist |
 | 3 | `cursor` | 19.50 | 6.00 | 19.80 | "It doesn't look generated. It looks designed." — plain doc → Report template |
 | 4 | `workflow` | 25.50 | 8.00 | 25.80 | `invoice.json` → `pagola render invoice \` → `invoice.pdf` + page QA scan |
-| 5 | `engine` | 33.50 | 8.50 | 33.80 | One 24 MB binary (`blood-browser 0.1.12`); 0.01 s invoice render |
+| 5 | `engine` | 33.50 | 8.50 | 33.80 | The binary: **600 KB** pagola CLI (`pagola CLI · native Blood binary`); no frameworks or toolchain; 0.01 s invoice render |
 | 6 | `close` | 42.00 | 8.00 | 42.50 | Pagola logo; "From prompt to print."; github.com/maulanashalihin/pagola-pdf |
 
 ## Rebuild

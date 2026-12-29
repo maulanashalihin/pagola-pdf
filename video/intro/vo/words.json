@@ -371,10 +371,10 @@
   ]
  },
  "vo5": {
-  "text": "One twenty-four megabyte binary. No frameworks, no toolchain. A full invoice, rendered in ten milliseconds.",
-  "orig_duration": 8.64,
-  "trimmed_duration": 8.64,
-  "duration": 7.728,
+  "text": "One six-hundred kilobyte binary. No frameworks, no toolchain. A full invoice, rendered in ten milliseconds.",
+  "orig_duration": 8.72,
+  "trimmed_duration": 8.72,
+  "duration": 7.792,
   "tempo": 1.12,
   "cuts": [],
   "words": [
@@ -384,74 +384,74 @@
     "end": 0.143
    },
    {
-    "word": "twenty-four",
-    "start": 0.286,
-    "end": 0.714
+    "word": "six-hundred",
+    "start": 0.357,
+    "end": 0.786
    },
    {
-    "word": "megabyte",
-    "start": 0.857,
-    "end": 1.214
+    "word": "kilobyte",
+    "start": 0.929,
+    "end": 1.286
    },
    {
     "word": "binary.",
     "start": 1.357,
-    "end": 2.143
+    "end": 2.214
    },
    {
     "word": "No",
-    "start": 2.214,
-    "end": 2.286
+    "start": 2.286,
+    "end": 2.429
    },
    {
     "word": "frameworks,",
-    "start": 2.429,
+    "start": 2.5,
     "end": 3.214
    },
    {
     "word": "no",
     "start": 3.286,
-    "end": 3.357
+    "end": 3.429
    },
    {
     "word": "toolchain.",
     "start": 3.5,
-    "end": 4.429
-   },
-   {
-    "word": "A",
-    "start": 4.464,
     "end": 4.5
    },
    {
+    "word": "A",
+    "start": 4.571,
+    "end": 4.643
+   },
+   {
     "word": "full",
-    "start": 4.643,
-    "end": 4.786
+    "start": 4.714,
+    "end": 4.857
    },
    {
     "word": "invoice,",
-    "start": 4.929,
-    "end": 5.571
+    "start": 5.0,
+    "end": 5.643
    },
    {
     "word": "rendered",
-    "start": 5.643,
-    "end": 6.0
+    "start": 5.714,
+    "end": 6.071
    },
    {
     "word": "in",
-    "start": 6.071,
-    "end": 6.214
+    "start": 6.143,
+    "end": 6.286
    },
    {
     "word": "ten",
-    "start": 6.286,
-    "end": 6.429
+    "start": 6.393,
+    "end": 6.5
    },
    {
     "word": "milliseconds.",
-    "start": 6.5,
-    "end": 7.714
+    "start": 6.571,
+    "end": 7.786
    }
   ]
  },

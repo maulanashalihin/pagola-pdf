@@ -527,13 +527,13 @@
    "dur": 8.5,
    "end": 42.0,
    "vo_start": 33.8,
-   "vo_duration": 7.728,
+   "vo_duration": 7.792,
    "voice": {
     "name": "George - Warm, Captivating Storyteller",
     "voice_id": "JBFqnCBsd6RMkjVDRZzb",
     "model": "eleven_v4"
    },
-   "text": "One twenty-four megabyte binary. No frameworks, no toolchain. A full invoice, rendered in ten milliseconds.",
+   "text": "One six-hundred kilobyte binary. No frameworks, no toolchain. A full invoice, rendered in ten milliseconds.",
    "words": [
     {
      "word": "One",
@@ -543,102 +543,102 @@
      "abs": 33.8
     },
     {
-     "word": "twenty-four",
-     "start": 0.286,
-     "end": 0.714,
-     "scene_start": 0.586,
-     "abs": 34.086
+     "word": "six-hundred",
+     "start": 0.357,
+     "end": 0.786,
+     "scene_start": 0.657,
+     "abs": 34.157
     },
     {
-     "word": "megabyte",
-     "start": 0.857,
-     "end": 1.214,
-     "scene_start": 1.157,
-     "abs": 34.657
+     "word": "kilobyte",
+     "start": 0.929,
+     "end": 1.286,
+     "scene_start": 1.229,
+     "abs": 34.729
     },
     {
      "word": "binary.",
      "start": 1.357,
-     "end": 2.143,
+     "end": 2.214,
      "scene_start": 1.657,
      "abs": 35.157
     },
     {
      "word": "No",
-     "start": 2.214,
-     "end": 2.286,
-     "scene_start": 2.514,
-     "abs": 36.014
+     "start": 2.286,
+     "end": 2.429,
+     "scene_start": 2.586,
+     "abs": 36.086
     },
     {
      "word": "frameworks,",
-     "start": 2.429,
+     "start": 2.5,
      "end": 3.214,
-     "scene_start": 2.729,
-     "abs": 36.229
+     "scene_start": 2.8,
+     "abs": 36.3
     },
     {
      "word": "no",
      "start": 3.286,
-     "end": 3.357,
+     "end": 3.429,
      "scene_start": 3.586,
      "abs": 37.086
     },
     {
      "word": "toolchain.",
      "start": 3.5,
-     "end": 4.429,
+     "end": 4.5,
      "scene_start": 3.8,
      "abs": 37.3
     },
     {
      "word": "A",
-     "start": 4.464,
-     "end": 4.5,
-     "scene_start": 4.764,
-     "abs": 38.264
+     "start": 4.571,
+     "end": 4.643,
+     "scene_start": 4.871,
+     "abs": 38.371
     },
     {
      "word": "full",
-     "start": 4.643,
-     "end": 4.786,
-     "scene_start": 4.943,
-     "abs": 38.443
+     "start": 4.714,
+     "end": 4.857,
+     "scene_start": 5.014,
+     "abs": 38.514
     },
     {
      "word": "invoice,",
-     "start": 4.929,
-     "end": 5.571,
-     "scene_start": 5.229,
-     "abs": 38.729
+     "start": 5.0,
+     "end": 5.643,
+     "scene_start": 5.3,
+     "abs": 38.8
     },
     {
      "word": "rendered",
-     "start": 5.643,
-     "end": 6.0,
-     "scene_start": 5.943,
-     "abs": 39.443
+     "start": 5.714,
+     "end": 6.071,
+     "scene_start": 6.014,
+     "abs": 39.514
     },
     {
      "word": "in",
-     "start": 6.071,
-     "end": 6.214,
-     "scene_start": 6.371,
-     "abs": 39.871
+     "start": 6.143,
+     "end": 6.286,
+     "scene_start": 6.443,
+     "abs": 39.943
     },
     {
      "word": "ten",
-     "start": 6.286,
-     "end": 6.429,
-     "scene_start": 6.586,
-     "abs": 40.086
+     "start": 6.393,
+     "end": 6.5,
+     "scene_start": 6.693,
+     "abs": 40.193
     },
     {
      "word": "milliseconds.",
-     "start": 6.5,
-     "end": 7.714,
-     "scene_start": 6.8,
-     "abs": 40.3
+     "start": 6.571,
+     "end": 7.786,
+     "scene_start": 6.871,
+     "abs": 40.371
     }
    ]
   },

@@ -26,7 +26,10 @@
   `infographic` card and a new freeform card), 14 art directions, and the new
   `github.com/maulanashalihin/pagola-pdf` close. VO1/VO2 regenerated for
   “Pagola” / “Fourteen”; VO6 splices the new “Pagola.” into the existing
-  close tail. Posters and `video/intro/script.md` refreshed.
+  close tail. Scene 5 now presents only the **600 KB pagola CLI binary**
+  (no frameworks, no toolchain) and its VO5 was regenerated; the separate
+  `blood-browser` engine is no longer counted in the on-screen size.
+  Posters and `video/intro/script.md` refreshed.
 
 ## 0.9.0 — 2026-12-29
 
