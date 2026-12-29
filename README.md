@@ -59,6 +59,19 @@ The prompt stays short on purpose: the Setup section in `SKILL.md` is the
 single source of truth — check-first (no reinstall of a healthy toolchain),
 verified downloads, install, skill registration, and the doctor check.
 
+### Homebrew (macOS Apple Silicon, Linux)
+
+```bash
+brew tap maulanashalihin/pagola
+brew install pagola   # includes the pinned blood-browser engine
+pagola doctor
+```
+
+Homebrew installs are updated with `brew upgrade pagola` (the built-in
+`pagola update` is for tarball installs). Templates and the agent skill
+guide live under `$(brew --prefix)/share/pagola`; agents register the
+skill from there (`SKILL.md` Setup step 4).
+
 For developers working from a checkout, build the CLI from source with
 the [Blood toolchain](https://github.com/anomalyco/blood) (0.0.25):
 

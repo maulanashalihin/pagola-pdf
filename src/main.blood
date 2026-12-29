@@ -11,7 +11,7 @@ const HELP: str = r#"pagola — render HTML templates to PDF via blood-browser
 Usage:
   pagola render <template> --data <data.json> -o <out.pdf> [--paper <size>] [--margin <css>] [--engine <path>] [--keep-html <path>]
   pagola deck <deck.json> -o <out.pdf> [--engine <path>] [--keep-html <path>]
-  pagola update [--check]      download the latest GitHub release, verify its SHA-256, replace this binary + the installed share payload (--check only reports)
+  pagola update [--check]      download the latest GitHub release, verify its SHA-256, replace this binary + the installed share payload (--check only reports; Homebrew installs: brew upgrade pagola)
   pagola doctor [--engine <path>]
   pagola templates
   pagola version
@@ -805,12 +805,42 @@ fn engine_version(engine: str) -> str needs { std.sys.Process } fails { std.sys.
     if first.is_empty() { "?".clone() } else { first }
 }
 
-fn template_dirs() -> Vec<str> needs { std.sys.Env } {
+// Homebrew installs live under a Cellar keg; `pagola update` must not
+// replace files there (Homebrew owns them) — point the user at brew instead.
+fn is_brew_install(path: str) -> bool {
+    path.contains("/Cellar/") || path.contains("\\Cellar\\")
+}
+
+// Template dirs relative to the executable's own directory. Covers the
+// Homebrew keg layout (bin/../share/pagola/templates), the tarball install
+// (~/.local/bin/../share/pagola/templates — same path as the home share
+// below, deduplicated), and a repo checkout / release payload (the binary
+// sits beside templates/).
+fn exe_template_dirs(bindir: str) -> Vec<str> {
+    let dirs: Vec<str> = Vec.new()
+    if bindir.is_empty() {
+        return dirs
+    }
+    let share = std.path.join(std.path.join(std.path.join(std.path.join(bindir.clone(), "..".clone()), "share".clone()), "pagola".clone()), "templates".clone())
+    dirs.push(share)
+    dirs.push(std.path.join(bindir.clone(), "templates".clone()))
+    dirs
+}
+
+fn template_dirs() -> Vec<str> needs { std.sys.Env, std.sys.Fs } {
     let dirs: Vec<str> = Vec.new()
     match std.sys.Env.var("PAGOLA_TEMPLATES") {
         .Some(v) => {
             if !v.is_empty() {
                 dirs.push(expand_user(v))
+            }
+        }
+        .None => {}
+    }
+    match self_path() {
+        .Some(exe) => {
+            for d in exe_template_dirs(parent_or_dot(exe)) {
+                dirs.push(d.clone())
             }
         }
         .None => {}
@@ -1416,6 +1446,15 @@ fn replace_binary(new_bin: str, dest: str, windows: bool) -> bool needs { std.sy
 }
 
 fn cmd_update(check_only: bool) -> u64 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    match self_path() {
+        .Some(p) => {
+            if is_brew_install(p.clone()) {
+                outln("FAIL update: pagola was installed via Homebrew (${p}); run `brew upgrade pagola` instead")?
+                return 3u64
+            }
+        }
+        .None => {}
+    }
     let platform = match detect_platform() {
         .Ok(p) => p,
         .Err(msg) => { outln("FAIL update: ${msg}")?; return 3u64 }

@@ -128,6 +128,21 @@ test "update checksum parsing helpers" {
     assert certutil_hash(cert) == "9f86d081884c7d659f86d081884c7d659f86d081884c7d659f86d081884c7d65"
 }
 
+test "brew keg template dirs and install detection" {
+    let dirs = exe_template_dirs("/opt/homebrew/Cellar/pagola/0.12.0/bin")
+    assert dirs.len() == 2u64
+    assert dirs[0].contains("share")
+    assert dirs[0].contains("pagola")
+    assert dirs[0].contains("templates")
+    assert dirs[1] == "/opt/homebrew/Cellar/pagola/0.12.0/bin/templates"
+    assert exe_template_dirs("").len() == 0u64
+    assert is_brew_install("/opt/homebrew/Cellar/pagola/0.12.0/bin/pagola")
+    assert is_brew_install("/home/linuxbrew/.linuxbrew/Cellar/pagola/0.12.0/bin/pagola")
+    assert is_brew_install("/usr/local/Cellar/pagola/0.12.0/libexec/pagola")
+    assert !is_brew_install("/Users/x/.local/bin/pagola")
+    assert !is_brew_install("/some/Cellarish/pagola")
+}
+
 test "deck number helpers" {
     assert nice_axis4(1310.0f64) == 1600.0f64
     assert fmt_val(1.7f64) == "1.7"

@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **Homebrew tap (`maulanashalihin/pagola`).** `brew install pagola`
+  installs the CLI (templates/examples/references/gallery under
+  `share/pagola`) plus the pinned `blood-browser` engine; canonical
+  formulas live in `homebrew/Formula/` here and in the `homebrew-pagola`
+  tap repo. Template discovery now also searches executable-relative
+  locations (`<exe>/../share/pagola/templates`, `<exe>/templates`) so
+  keg/tarball/checkout layouts work from any cwd, and `pagola update`
+  refuses Homebrew (Cellar) installs, pointing at `brew upgrade pagola`
+  (mirrored in `pagola.py`).
+
 ## 0.12.0 — 2026-12-29
 
 - **`pagola update` self-update.** Downloads the latest GitHub release for

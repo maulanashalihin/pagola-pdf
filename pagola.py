@@ -192,6 +192,10 @@ def template_dirs():
         dirs.append(Path(env).expanduser())
     script_dir = Path(__file__).resolve().parent
     dirs.append(script_dir / "templates")
+    # bin/../share layout (Homebrew keg, ~/.local install): the script may
+    # sit in a bin/ directory beside the share payload (mirrors
+    # exe_template_dirs() in src/main.blood).
+    dirs.append(script_dir.parent / "share" / "pagola" / "templates")
     dirs.append(Path.home() / ".local/share/pagola/templates")
     dirs.append(Path.cwd() / "templates")
     seen = []
@@ -429,6 +433,14 @@ def cmd_update(args):
     SHA-256, install the share payload, then replace the native binary.
     Exit codes: 0 up to date/updated, 1 update available (--check only),
     3 network/platform/tool missing, 4 checksum/install failure."""
+    # Homebrew owns installs under a Cellar keg: redirect to brew (mirrors
+    # is_brew_install() in src/main.blood).
+    for cand in (Path(__file__).resolve(), Path(sys.argv[0])):
+        if "/Cellar/" in str(cand) or "\\Cellar\\" in str(cand):
+            raise UserError(
+                "pagola was installed via Homebrew (%s); run `brew upgrade pagola` instead" % cand,
+                code=3,
+            )
     plat = _platform_asset()
     tmpdir = Path(tempfile.mkdtemp(prefix="pagola-update-"))
     try:

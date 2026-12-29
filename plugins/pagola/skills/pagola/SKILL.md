@@ -29,7 +29,11 @@ single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
    and `pagola doctor` passes, the toolchain is already installed: skip
    downloading/installing. Only confirm the skill is registered for your
    agent (step 4); if yours is missing, do step 4 from the installed share
-   directory alone. Otherwise continue with step 2.
+   directory alone. A Homebrew install (`brew tap maulanashalihin/pagola`,
+   then `brew install pagola`) counts as installed the same way — its
+   share payload lives under `$(brew --prefix)/share/pagola` instead of
+   `~/.local/share/pagola`, so run step 4 from there. Otherwise continue
+   with step 2.
 2. Download and verify, both artifacts (stop and report on any checksum
    mismatch — never install unverified bytes). A pre-existing checkout of
    this repo is equivalent for the Pagola payload: build it with the
