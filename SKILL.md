@@ -45,8 +45,8 @@ single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
 
    macOS/Linux (bash):
    ```bash
-   REL=https://github.com/maulanashalihin/pagola-pdf/releases/download/v0.11.0
-   ASSET=pagola-pdf-0.11.0-<platform>.tar.gz   # e.g. darwin-arm64, linux-x64, linux-arm64
+   REL=https://github.com/maulanashalihin/pagola-pdf/releases/download/v0.12.0
+   ASSET=pagola-pdf-0.12.0-<platform>.tar.gz   # e.g. darwin-arm64, linux-x64, linux-arm64
    WORK="$(mktemp -d)"
    curl -fsSL -o "$WORK/$ASSET" "$REL/$ASSET"
    curl -fsSL -o "$WORK/$ASSET.sha256" "$REL/$ASSET.sha256"
@@ -72,9 +72,9 @@ single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
 
    Windows (PowerShell):
    ```powershell
-   $rel = "https://github.com/maulanashalihin/pagola-pdf/releases/download/v0.11.0"
+   $rel = "https://github.com/maulanashalihin/pagola-pdf/releases/download/v0.12.0"
    $work = Join-Path $env:TEMP "pagola-setup"; New-Item -ItemType Directory -Force $work | Out-Null
-   $asset = "pagola-pdf-0.11.0-windows-x64.tar.gz"
+   $asset = "pagola-pdf-0.12.0-windows-x64.tar.gz"
    Invoke-WebRequest "$rel/$asset" -OutFile "$work\$asset"
    Invoke-WebRequest "$rel/$asset.sha256" -OutFile "$work\$asset.sha256"
    $want = ((Get-Content "$work\$asset.sha256") -split '\s+')[0]
@@ -186,6 +186,22 @@ After setup, paths on disk (Windows: same layout under
 Uninstall (only when the user asks): delete the CLI binary in `<bin>`
 (`pagola` / `pagola.exe`), the whole `<share>` directory, and every
 registered `<skills root>/pagola/`. Keep the `blood-browser` engine.
+
+## Updating
+
+`pagola update` brings an installed toolchain to the latest GitHub release:
+it detects this platform's asset, downloads the release tarball plus its
+`.sha256` from `github.com/maulanashalihin/pagola-pdf`, verifies the
+checksum (stops on mismatch, installs nothing), then replaces the CLI
+binary in `<bin>` and the payload under `<share>` (`pagola.py` included).
+`pagola update --check` only reports current vs latest (exit 0 = up to
+date, 1 = update available). The Python fallback has the same subcommand
+(`python3 ~/.local/share/pagola/pagola.py update`, `py` on Windows). The
+`blood-browser` engine is *not* replaced: after updating, run
+`pagola doctor` — if it reports an engine problem (e.g. the new release
+pins a newer engine), re-run the Setup section above. Re-running Setup
+remains the fallback when `update` cannot run (no curl/tar, unsupported
+platform, binary not located).
 
 This repo is also packaged as an agent skill (Claude plugin manifest under
 `.claude-plugin/` + `plugins/pagola/`, and a zip release asset

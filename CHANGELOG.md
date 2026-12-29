@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## 0.12.0 — 2026-12-29
+
+- **`pagola update` self-update.** Downloads the latest GitHub release for
+  the detected platform (darwin/linux/windows assets), verifies the
+  tarball SHA-256 before extracting, and atomically replaces the CLI
+  binary plus the installed share payload; `--check` only reports
+  current vs latest (exit 1 when an update is available). Implemented in
+  the native binary (fixed-argument `curl`/`tar`/`shasum`/`sha256sum`/
+  `certutil` — Blood stdlib has no TLS/SHA-256) and mirrored in the
+  `pagola.py` fallback (urllib, with a system-CA retry for Pythons that
+  ship without a default CA bundle). The `blood-browser` engine is not
+  replaced; `pagola doctor` + Setup remain the engine path.
+
 ## 0.11.0 — 2026-12-29
 
 - **New `pagola deck` generator (16:9 PDF decks).** Native Blood subcommand

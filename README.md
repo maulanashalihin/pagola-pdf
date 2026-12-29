@@ -51,7 +51,7 @@ terminal agent):
 
 ```
 Set up Pagola on this machine.
-https://raw.githubusercontent.com/maulanashalihin/pagola-pdf/v0.11.0/SKILL.md
+https://raw.githubusercontent.com/maulanashalihin/pagola-pdf/v0.12.0/SKILL.md
 Follow its Setup section and report back only when `pagola doctor` passes.
 ```
 
@@ -78,7 +78,7 @@ manual and plugin installs:
 - **Claude Code plugin:**
   `/plugin marketplace add maulanashalihin/pagola-pdf` then
   `/plugin install pagola@pagola`
-- **Claude.ai / Claude desktop:** download `pagola-skill-0.11.0.zip` from
+- **Claude.ai / Claude desktop:** download `pagola-skill-0.12.0.zip` from
   the [latest release](https://github.com/maulanashalihin/pagola-pdf/releases/latest)
   and upload it under Customize → Skills.
 - **Manual:** copy `plugins/pagola/skills/pagola` into
@@ -99,6 +99,7 @@ pagola deck  examples/deck.json                        -o deck.pdf
 pagola templates        # list installed templates
 pagola doctor           # check engine + smoke render
 pagola version
+pagola update [--check] # update to the latest GitHub release (checksum-verified; --check only reports)
 ```
 
 Installed examples live at `~/.local/share/pagola/examples/`; in a

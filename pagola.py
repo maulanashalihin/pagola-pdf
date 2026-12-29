@@ -7,8 +7,8 @@ Gatekeeper or Smart App Control blocking the unsigned binary). The native binary
 the primary distribution; this script ships in the same tarball and is only
 run by the agent when the binary fails (see SKILL.md, "Troubleshooting").
 
-It implements the render/doctor/templates/version commands with the same
-semantics as `src/main.blood` (which was ported from this implementation):
+It implements the render/doctor/templates/version/update commands with the
+same semantics as `src/main.blood` (which was ported from this implementation):
   * data binding (JSON -> {{placeholders}} and {{#each}} loops, HTML-escaped)
   * template discovery (PAGOLA_TEMPLATES, installed share, cwd templates/)
   * doctor: engine presence, version, and a smoke render
@@ -20,18 +20,24 @@ Exit codes: 0 ok, 2 usage/template/data, 3 engine missing, 4 render failed.
 Python >= 3.9, standard library only. Run: python3 pagola.py ... (`py` on Windows).
 """
 import argparse
+import hashlib
 import html
 import json
 import os
+import platform
 import re
 import shutil
+import ssl
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
-VERSION = "0.11.0"  # keep in sync with the VERSION file and src/main.blood
+VERSION = "0.12.0"  # keep in sync with the VERSION file and src/main.blood
 PINNED_ENGINE = "0.1.12"
 
 TOKEN_RE = re.compile(r"\{\{\s*([^}]+?)\s*\}\}")
@@ -335,6 +341,186 @@ def cmd_templates(args):
     return 0
 
 
+RELEASES_REPO = "maulanashalihin/pagola-pdf"
+API_LATEST = "https://api.github.com/repos/%s/releases/latest" % RELEASES_REPO
+
+
+def _ver_tuple(v):
+    parts = []
+    for seg in v.split("."):
+        digits = ""
+        for ch in seg:
+            if ch.isdigit():
+                digits += ch
+            else:
+                break
+        parts.append(int(digits) if digits else 0)
+    return tuple(parts)
+
+
+def _cmp_versions(a, b):
+    pa, pb = _ver_tuple(a), _ver_tuple(b)
+    n = max(len(pa), len(pb))
+    pa += (0,) * (n - len(pa))
+    pb += (0,) * (n - len(pb))
+    return (pa > pb) - (pa < pb)
+
+
+def _platform_asset():
+    system = platform.system()
+    machine = platform.machine()
+    if system == "Windows":
+        if machine in ("AMD64", "x86_64", "amd64"):
+            return "windows-x64"
+        raise UserError("no prebuilt pagola release for this Windows architecture; see SKILL.md Setup", code=3)
+    os_part = {"Darwin": "darwin", "Linux": "linux"}.get(system)
+    arch_part = {"arm64": "arm64", "aarch64": "arm64", "x86_64": "x64", "amd64": "x64"}.get(machine)
+    if not os_part or not arch_part:
+        raise UserError("no prebuilt pagola release for %s/%s; see SKILL.md Setup" % (system, machine), code=3)
+    return "%s-%s" % (os_part, arch_part)
+
+
+_CA_CANDIDATES = (
+    "/etc/ssl/cert.pem",
+    "/etc/pki/tls/certs/ca-bundle.crt",
+    "/etc/ssl/certs/ca-certificates.crt",
+    "/usr/local/etc/openssl@3/cert.pem",
+    "/opt/homebrew/etc/openssl@3/cert.pem",
+    "/usr/local/etc/openssl/cert.pem",
+    "/opt/homebrew/etc/openssl/cert.pem",
+)
+
+
+def _open_verified(req):
+    """urlopen with TLS verification always on. Some python.org/Homebrew
+    installs ship without a default CA bundle (CERTIFICATE_VERIFY_FAILED);
+    retry once with a system CA bundle that exists. Never unverified."""
+    try:
+        return urllib.request.urlopen(req, timeout=300)
+    except ssl.SSLCertVerificationError:
+        pass
+    except urllib.error.URLError as e:
+        if not isinstance(getattr(e, "reason", None), ssl.SSLCertVerificationError):
+            raise
+    for cafile in _CA_CANDIDATES:
+        if os.path.exists(cafile):
+            ctx = ssl.create_default_context(cafile=cafile)
+            return urllib.request.urlopen(req, timeout=300, context=ctx)
+    raise ssl.SSLCertVerificationError("no usable system CA bundle found; install certificates for this Python")
+
+
+def _download(url, dest):
+    req = urllib.request.Request(url, headers={"User-Agent": "pagola-fallback/%s" % VERSION})
+    with _open_verified(req) as r, open(dest, "wb") as fh:
+        shutil.copyfileobj(r, fh, length=1024 * 256)
+
+
+def _sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 256), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def cmd_update(args):
+    """Latest-release self-update, mirroring `pagola update` in src/main.blood:
+    fetch the newest GitHub release for this platform, verify the tarball's
+    SHA-256, install the share payload, then replace the native binary.
+    Exit codes: 0 up to date/updated, 1 update available (--check only),
+    3 network/platform/tool missing, 4 checksum/install failure."""
+    plat = _platform_asset()
+    tmpdir = Path(tempfile.mkdtemp(prefix="pagola-update-"))
+    try:
+        json_path = tmpdir / "latest.json"
+        try:
+            _download(API_LATEST, json_path)
+            latest = json.loads(json_path.read_text(encoding="utf-8"))["tag_name"].lstrip("v")
+        except Exception as e:  # noqa: BLE001 - report, not crash
+            raise UserError("could not fetch the latest release from GitHub (network?): %s" % e, code=3)
+        cmp = _cmp_versions(VERSION, latest)
+        print("pagola %s (latest %s, platform %s)" % (VERSION, latest, plat))
+        if cmp >= 0:
+            print("already up to date" if cmp == 0 else "this build is newer than the latest release; left unchanged")
+            return 0
+        if args.check:
+            print("update available: pagola %s — run `pagola update` to install it" % latest)
+            return 1
+        rel = "https://github.com/%s/releases/download/v%s" % (RELEASES_REPO, latest)
+        asset = "pagola-pdf-%s-%s.tar.gz" % (latest, plat)
+        asset_path = tmpdir / asset
+        sha_path = tmpdir / (asset + ".sha256")
+        try:
+            _download("%s/%s" % (rel, asset), asset_path)
+            _download("%s/%s.sha256" % (rel, asset), sha_path)
+        except Exception as e:  # noqa: BLE001
+            raise UserError("download failed from %s: %s" % (rel, e), code=3)
+        want = sha_path.read_text(encoding="utf-8").split()[0].lower() if sha_path.stat().st_size else ""
+        got = _sha256_file(asset_path)
+        if not want or want != got:
+            raise UserError("checksum mismatch (want %s, got %s); nothing installed" % (want, got), code=4)
+        print("checksum OK: %s" % asset)
+        try:
+            with tarfile.open(asset_path, "r:gz") as tf:
+                try:
+                    tf.extractall(tmpdir, filter="data")
+                except TypeError:  # Python < 3.12 without extraction filters
+                    tf.extractall(tmpdir)
+        except Exception as e:  # noqa: BLE001
+            raise UserError("tar extraction failed: %s" % e, code=4)
+        payload = tmpdir / ("pagola-pdf-%s-%s" % (latest, plat))
+        bin_name = "pagola.exe" if plat.startswith("windows") else "pagola"
+        new_bin = payload / bin_name
+        if not new_bin.exists():
+            raise UserError("release tarball has no %s for %s" % (bin_name, plat), code=4)
+        share = Path.home() / ".local" / "share" / "pagola"
+        try:
+            share.mkdir(parents=True, exist_ok=True)
+            for d in ("templates", "examples", "gallery", "references"):
+                shutil.copytree(payload / d, share / d, dirs_exist_ok=True)
+            for f in ("SKILL.md", "pagola.py"):
+                shutil.copy2(payload / f, share / f)
+        except Exception as e:  # noqa: BLE001
+            raise UserError("could not install the share payload under %s: %s" % (share, e), code=4)
+        dest = Path.home() / ".local" / "bin" / bin_name
+        if not dest.exists():
+            found = shutil.which("pagola")
+            dest = Path(found) if found else None
+        if not dest:
+            raise UserError(
+                "share payload updated under %s, but no pagola binary was found to replace; "
+                "install manually from %s/%s" % (share, rel, asset), code=4)
+        data = new_bin.read_bytes()
+        staged = dest.parent / (dest.name + ".new-" + latest)
+        staged.write_bytes(data)
+        if os.name == "posix":
+            staged.chmod(0o755)
+        try:
+            os.replace(staged, dest)
+        except PermissionError:
+            # Windows: a running .exe cannot be overwritten, but it can be
+            # renamed aside; swap the new binary in, then drop the old copy.
+            if plat.startswith("windows"):
+                aside = dest.parent / (dest.name + ".old")
+                try:
+                    os.replace(dest, aside)
+                    os.replace(staged, dest)
+                    aside.unlink(missing_ok=True)
+                except OSError:
+                    try:
+                        os.replace(aside, dest)
+                    except OSError:
+                        pass
+                    raise UserError("replacing %s failed; install manually from %s/%s" % (dest, rel, asset), code=4)
+            else:
+                raise
+        print("updated pagola %s → %s: %s (+ share %s)" % (VERSION, latest, dest, share))
+        print("note: run `pagola doctor`; if it reports an engine problem, re-run the Setup section in SKILL.md to update blood-browser")
+        return 0
+    finally:
+        shutil.rmtree(tmpdir, ignore_errors=True)
+
+
 def cmd_deck(args):
     raise UserError(
         "deck is not available in the Python fallback: the deck generator "
@@ -361,6 +547,9 @@ def main(argv=None):
     dk = sub.add_parser("deck", help="full slide decks (native binary only; fallback reports this)")
     dk.add_argument("rest", nargs=argparse.REMAINDER, help="deck arguments (rejected: native binary only)")
 
+    u = sub.add_parser("update", help="download the latest release, verify SHA-256, replace binary + share (--check only reports)")
+    u.add_argument("--check", action="store_true", help="only report current vs latest (exit 1 if an update is available)")
+
     d = sub.add_parser("doctor", help="check engine presence and smoke-render")
     d.add_argument("--engine", help="path to the blood-browser binary")
 
@@ -376,6 +565,8 @@ def main(argv=None):
             return cmd_render(args)
         if args.command == "deck":
             return cmd_deck(args)
+        if args.command == "update":
+            return cmd_update(args)
         if args.command == "doctor":
             return cmd_doctor(args)
         if args.command == "templates":

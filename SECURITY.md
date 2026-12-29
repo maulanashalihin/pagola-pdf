@@ -24,14 +24,21 @@ Out of scope:
 
 ## What Pagola runs and reads
 
-- **One external program:** `pagola` starts only the pinned
+- **One external program (render path):** `pagola` starts only the pinned
   `blood-browser` engine binary (or the path given by `--engine` /
-  `BLOOD_BROWSER_BIN`). It runs with fixed flags and paths supplied on the
+  `BLOOD_BROWSER_BIN`) to render. It runs with fixed flags and paths supplied on the
   command line or in the template location; template and JSON content are
   written to an HTML file and are never passed as shell commands or as
   arbitrary command-line arguments. No shell is invoked.
-- **Local only:** rendering reads local template/JSON files and writes
-  local PDF/HTML files. `pagola` makes no network requests itself.
+- **Update path:** `pagola update` additionally runs the fixed-argument
+  system tools `curl`, `tar`, and `shasum`/`sha256sum`/`certutil` (no shell)
+  to download the latest release tarball and its `.sha256` from
+  `api.github.com`/`github.com`, verifies the checksum before extracting,
+  and atomically replaces the CLI binary and the installed share payload.
+  It never runs the downloaded binary during the update itself.
+- **Local rendering:** rendering reads local template/JSON files and writes
+  local PDF/HTML files and makes no network requests; only `update`
+  accesses the network, as described above.
 - **Escaped by construction:** every `{{placeholder}}` substitution is
   HTML-escaped; missing data keys fail before rendering.
 

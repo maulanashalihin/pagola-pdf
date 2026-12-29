@@ -1,7 +1,7 @@
 {
   "name": "pagola",
   "description": "Produce polished, print-ready PDF documents from HTML templates + JSON data with the blood-browser engine: 14 built-in templates (reports, proposals, invoices, quotations, letters, résumés, slides, books, certificates, menus, newsletters, posters, infographics), craft rules with numbers, 20+ tested CSS recipes, engine limits, and a look-and-fix review rubric.",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "author": {
     "name": "Maulana Shalihin",
     "url": "https://github.com/maulanashalihin"

@@ -103,6 +103,31 @@ test "deck validates chart shape and unknown slide types" {
     }
 }
 
+test "update version comparison" {
+    assert compare_versions("0.11.0", "0.11.0") == 0i64
+    assert compare_versions("0.9.0", "0.10.0") == -1i64
+    assert compare_versions("0.10.0", "0.9.0") == 1i64
+    assert compare_versions("0.11.1", "0.11.0") == 1i64
+    assert compare_versions("1.0", "0.99.9") == 1i64
+    assert compare_versions("0.11", "0.11.0") == 0i64
+}
+
+test "update platform infix" {
+    assert platform_infix(false, "Darwin".clone(), "arm64".clone(), "".clone()) == Option.Some("darwin-arm64".clone())
+    assert platform_infix(false, "Linux".clone(), "x86_64".clone(), "".clone()) == Option.Some("linux-x64".clone())
+    assert platform_infix(false, "Linux".clone(), "aarch64".clone(), "".clone()) == Option.Some("linux-arm64".clone())
+    assert platform_infix(true, "".clone(), "".clone(), "AMD64".clone()) == Option.Some("windows-x64".clone())
+    assert platform_infix(false, "FreeBSD".clone(), "amd64".clone(), "".clone()) == Option.None
+    assert platform_infix(true, "".clone(), "".clone(), "ARM64".clone()) == Option.None
+}
+
+test "update checksum parsing helpers" {
+    assert first_token("abc123  pagola.pdf.tar.gz\n") == "abc123"
+    assert lower_hex("ABCDEF12") == "abcdef12"
+    let cert = "9f 86 d0 81 88 4c 7d 65 9f 86 d0 81 88 4c 7d 65 9f 86 d0 81 88 4c 7d 65 9f 86 d0 81 88 4c 7d 65\nCertUtil: -hashfile command completed successfully."
+    assert certutil_hash(cert) == "9f86d081884c7d659f86d081884c7d659f86d081884c7d659f86d081884c7d65"
+}
+
 test "deck number helpers" {
     assert nice_axis4(1310.0f64) == 1600.0f64
     assert fmt_val(1.7f64) == "1.7"

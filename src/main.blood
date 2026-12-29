@@ -2,7 +2,7 @@
 /// Native Blood binary: no Python, no shell installer required at runtime.
 namespace pagola
 
-const VERSION: str = "0.11.0"
+const VERSION: str = "0.12.0"
 const PINNED_ENGINE: str = "0.1.12"
 const DEFAULT_MARGIN: str = "16mm 16mm 18mm 16mm"
 
@@ -11,6 +11,7 @@ const HELP: str = r#"pagola — render HTML templates to PDF via blood-browser
 Usage:
   pagola render <template> --data <data.json> -o <out.pdf> [--paper <size>] [--margin <css>] [--engine <path>] [--keep-html <path>]
   pagola deck <deck.json> -o <out.pdf> [--engine <path>] [--keep-html <path>]
+  pagola update [--check]      download the latest GitHub release, verify its SHA-256, replace this binary + the installed share payload (--check only reports)
   pagola doctor [--engine <path>]
   pagola templates
   pagola version
@@ -1051,6 +1052,494 @@ fn cmd_doctor(engine_arg: str) -> u64 needs { std.sys.Env, std.sys.Fs, std.sys.P
     if ok { 0u64 } else { 4u64 }
 }
 
+// ---------------------------------------------------------------------------
+// update: download the latest GitHub release for this platform, verify its
+// SHA-256, and replace this binary + the installed share payload. Blood
+// stdlib has no TLS client or SHA-256, so download/extract/hash run the
+// fixed-argument system tools (curl, tar, shasum|sha256sum|certutil) — no
+// shell. Rendering is unaffected and still runs only the engine.
+// ---------------------------------------------------------------------------
+
+fn is_windows() -> bool needs { std.sys.Env } {
+    match std.sys.Env.var("OS") {
+        .Some(v) => v == "Windows_NT",
+        .None => false,
+    }
+}
+
+fn find_on_path(names: Vec<str>) -> Option<str> needs { std.sys.Env, std.sys.Fs } {
+    match std.sys.Env.var("PATH") {
+        .Some(path_var) => {
+            let sep = if is_windows() { ";" } else { ":" }
+            for dir in path_var.split(sep) {
+                if dir.is_empty() {
+                    continue
+                }
+                for name in names.clone() {
+                    let cand = std.path.join(dir.clone(), name.clone())
+                    if path_exists(cand.clone()) {
+                        return Option.Some(cand)
+                    }
+                }
+            }
+            Option.None
+        }
+        .None => Option.None,
+    }
+}
+
+fn self_path() -> Option<str> needs { std.sys.Env, std.sys.Fs } {
+    let names: Vec<str> = Vec.new()
+    names.push("pagola".clone())
+    names.push("pagola.exe".clone())
+    match std.sys.Env.arg(0u64) {
+        .Some(a0) => {
+            if a0.contains("/") || a0.contains("\\") {
+                let resolved = try { Option.Some(std.sys.Fs.resolve(a0.clone())?) } catch { _ => Option.Some(a0.clone()) }
+                resolved
+            } else {
+                find_on_path(names)
+            }
+        }
+        .None => find_on_path(names),
+    }
+}
+
+fn run_tool(program: str, args: Vec<str>, timeout_s: u64) -> Option<RunResult> needs { std.sys.Process } {
+    let r = try { Option.Some(run_cmd(program, args, timeout_s)?) } catch { _ => Option.None }
+    r
+}
+
+fn uname_field(uname: str, field: str) -> Option<str> needs { std.sys.Process } {
+    let args: Vec<str> = Vec.new()
+    args.push(field.clone())
+    match run_tool(uname, args, 15u64) {
+        .Some(r) => {
+            if r.code == 0u64 { Option.Some(r.stdout.trim().clone()) } else { Option.None }
+        }
+        .None => Option.None,
+    }
+}
+
+fn platform_infix(windows: bool, os_name: str, machine: str, proc_arch: str) -> Option<str> {
+    if windows {
+        if proc_arch == "AMD64" {
+            return Option.Some("windows-x64".clone())
+        }
+        return Option.None
+    }
+    let os_part: str = "".clone()
+    if os_name == "Darwin" {
+        os_part = "darwin".clone()
+    } else if os_name == "Linux" {
+        os_part = "linux".clone()
+    } else {
+        return Option.None
+    }
+    let arch_part: str = "".clone()
+    if machine == "arm64" || machine == "aarch64" {
+        arch_part = "arm64".clone()
+    } else if machine == "x86_64" || machine == "amd64" {
+        arch_part = "x64".clone()
+    } else {
+        return Option.None
+    }
+    Option.Some("${os_part}-${arch_part}")
+}
+
+fn detect_platform() -> Result<str, str> needs { std.sys.Env, std.sys.Fs, std.sys.Process } {
+    if is_windows() {
+        let arch = match std.sys.Env.var("PROCESSOR_ARCHITECTURE") {
+            .Some(a) => a,
+            .None => "".clone(),
+        }
+        match platform_infix(true, "".clone(), "".clone(), arch) {
+            .Some(v) => .Ok(v),
+            .None => .Err("no prebuilt pagola release for this Windows architecture; see the Setup section in SKILL.md".clone()),
+        }
+    } else {
+        let uname_names: Vec<str> = Vec.new()
+        uname_names.push("uname".clone())
+        match find_on_path(uname_names) {
+            .Some(uname) => {
+                let os_name = match uname_field(uname.clone(), "-s".clone()) { .Some(s) => s, .None => "".clone() }
+                let machine = match uname_field(uname.clone(), "-m".clone()) { .Some(s) => s, .None => "".clone() }
+                match platform_infix(false, os_name.clone(), machine.clone(), "".clone()) {
+                    .Some(v) => .Ok(v),
+                    .None => .Err("no prebuilt pagola release for ${os_name}/${machine}; see the Setup section in SKILL.md".clone()),
+                }
+            }
+            .None => .Err("uname not found; cannot detect the platform asset".clone()),
+        }
+    }
+}
+
+fn ver_parts(v: str) -> Vec<u64> {
+    let out: Vec<u64> = Vec.new()
+    let b: [u8] = v
+    let cur: u64 = 0u64
+    let skipping: bool = false
+    let i: u64 = 0u64
+    while i < b.len() {
+        let c = b[i]
+        if c == 46u8 {
+            out.push(cur)
+            cur = 0u64
+            skipping = false
+        } else if !skipping && c >= 48u8 && c <= 57u8 {
+            cur = cur * 10u64 + (c - 48u8).to_u64()
+        } else {
+            skipping = true
+        }
+        i = i + 1u64
+    }
+    out.push(cur)
+    out
+}
+
+fn compare_versions(a: str, b: str) -> i64 {
+    let pa = ver_parts(a)
+    let pb = ver_parts(b)
+    let n = if pa.len() > pb.len() { pa.len() } else { pb.len() }
+    let i: u64 = 0u64
+    while i < n {
+        let x = if i < pa.len() { pa[i] } else { 0u64 }
+        let y = if i < pb.len() { pb[i] } else { 0u64 }
+        if x < y {
+            return -1i64
+        }
+        if x > y {
+            return 1i64
+        }
+        i = i + 1u64
+    }
+    0i64
+}
+
+fn first_token(s: str) -> str {
+    let t = s.trim().clone()
+    let b: [u8] = t.clone()
+    let i: u64 = 0u64
+    while i < b.len() {
+        let c = b[i]
+        if c == 32u8 || c == 9u8 || c == 10u8 || c == 13u8 {
+            return t[0..i].clone()
+        }
+        i = i + 1u64
+    }
+    t.clone()
+}
+
+fn lower_hex(s: str) -> str {
+    let out: Vec<u8> = Vec.new()
+    let b: [u8] = s
+    let i: u64 = 0u64
+    while i < b.len() {
+        let c = b[i]
+        if c >= 65u8 && c <= 70u8 {
+            out.push(c + 32u8)
+        } else {
+            out.push(c)
+        }
+        i = i + 1u64
+    }
+    bytes_to_string(out)
+}
+
+fn certutil_hash(text: str) -> str {
+    let out: Vec<u8> = Vec.new()
+    for line in text.lines() {
+        let t = line.trim().clone()
+        if t.starts_with("CertUtil") {
+            break
+        }
+        let b: [u8] = t
+        let i: u64 = 0u64
+        while i < b.len() {
+            let c = b[i]
+            let hex = (c >= 48u8 && c <= 57u8) || (c >= 65u8 && c <= 70u8) || (c >= 97u8 && c <= 102u8)
+            if hex {
+                out.push(c)
+            }
+            i = i + 1u64
+        }
+    }
+    lower_hex(bytes_to_string(out))
+}
+
+fn download_file(curl: str, url: str, dest: str) -> bool needs { std.sys.Process, std.sys.Fs } {
+    let args: Vec<str> = Vec.new()
+    args.push("-fsSL".clone())
+    args.push("-o".clone())
+    args.push(dest.clone())
+    args.push(url.clone())
+    match run_tool(curl, args, 300u64) {
+        .Some(r) => r.code == 0u64 && path_exists(dest),
+        .None => false,
+    }
+}
+
+fn system_sha256(platform: str, path: str) -> Option<str> needs { std.sys.Process } {
+    if platform.starts_with("windows") {
+        let args: Vec<str> = Vec.new()
+        args.push("-hashfile".clone())
+        args.push(path.clone())
+        args.push("SHA256".clone())
+        match run_tool("certutil".clone(), args, 120u64) {
+            .Some(r) => {
+                if r.code == 0u64 { Option.Some(certutil_hash(r.stdout.clone())) } else { Option.None }
+            }
+            .None => Option.None,
+        }
+    } else if platform.starts_with("darwin") {
+        let args: Vec<str> = Vec.new()
+        args.push("-a".clone())
+        args.push("256".clone())
+        args.push(path.clone())
+        match run_tool("shasum".clone(), args, 120u64) {
+            .Some(r) => {
+                if r.code == 0u64 { Option.Some(first_token(r.stdout.clone())) } else { Option.None }
+            }
+            .None => Option.None,
+        }
+    } else {
+        let args: Vec<str> = Vec.new()
+        args.push(path.clone())
+        match run_tool("sha256sum".clone(), args, 120u64) {
+            .Some(r) => {
+                if r.code == 0u64 { Option.Some(first_token(r.stdout.clone())) } else { Option.None }
+            }
+            .None => Option.None,
+        }
+    }
+}
+
+fn latest_version_from_file(path: str) -> Option<str> needs { std.sys.Fs } {
+    let data: Option<Vec<u8>> = try { Option.Some(std.sys.Fs.read(path.clone())?) } catch { _ => Option.None }
+    match data {
+        .Some(bytes) => {
+            match parse_json(bytes) {
+                .Some(v) => {
+                    match obj_get(v, "tag_name".clone()) {
+                        .Some(.Str(tag)) => {
+                            if tag.starts_with("v") { Option.Some(tag[1..].clone()) } else { Option.Some(tag) }
+                        }
+                        _ => Option.None,
+                    }
+                }
+                .None => Option.None,
+            }
+        }
+        .None => Option.None,
+    }
+}
+
+fn copy_file_bytes(src: str, dst: str) -> bool needs { std.sys.Fs } {
+    let data: Option<Vec<u8>> = try { Option.Some(std.sys.Fs.read(src.clone())?) } catch { _ => Option.None }
+    match data {
+        .Some(bytes) => {
+            let done = try { std.sys.Fs.write(dst.clone(), bytes)?; true } catch { _ => false }
+            done
+        }
+        .None => false,
+    }
+}
+
+fn copy_tree(src: str, dst: str) -> bool needs { std.sys.Fs } {
+    try { std.sys.Fs.make_dir_all(dst.clone())? } catch { _ => {} }
+    let entries = try { std.sys.Fs.list(src.clone())? } catch { _ => Vec.new() }
+    let ok: bool = true
+    for e in entries {
+        let from = std.path.join(src.clone(), e.name.clone())
+        let to = std.path.join(dst.clone(), e.name.clone())
+        if e.kind == std.sys.FileKind.Dir {
+            if !copy_tree(from.clone(), to.clone()) {
+                ok = false
+            }
+        } else if e.kind == std.sys.FileKind.File {
+            if !copy_file_bytes(from.clone(), to.clone()) {
+                ok = false
+            }
+        }
+    }
+    ok
+}
+
+fn install_share(payload: str, share: str) -> bool needs { std.sys.Fs } {
+    try { std.sys.Fs.make_dir_all(share.clone())? } catch { _ => {} }
+    let ok: bool = true
+    for d in ["templates", "examples", "gallery", "references"] {
+        let from = std.path.join(payload.clone(), d.clone())
+        let to = std.path.join(share.clone(), d.clone())
+        if !copy_tree(from.clone(), to.clone()) {
+            ok = false
+        }
+    }
+    let pskill = std.path.join(payload.clone(), "SKILL.md".clone())
+    let sskill = std.path.join(share.clone(), "SKILL.md".clone())
+    if !copy_file_bytes(pskill, sskill) {
+        ok = false
+    }
+    let ppy = std.path.join(payload.clone(), "pagola.py".clone())
+    let spy = std.path.join(share.clone(), "pagola.py".clone())
+    if !copy_file_bytes(ppy, spy) {
+        ok = false
+    }
+    ok
+}
+
+fn replace_binary(new_bin: str, dest: str, windows: bool) -> bool needs { std.sys.Fs } {
+    let data: Option<Vec<u8>> = try { Option.Some(std.sys.Fs.read(new_bin.clone())?) } catch { _ => Option.None }
+    let .Some(bytes) = data else { return false }
+    // Fs.write is an atomic temp+rename replacement: safe over a running
+    // binary on POSIX. Windows refuses to rename over a running exe, so
+    // move it aside first and remove the old copy best-effort.
+    let done = try { std.sys.Fs.write(dest.clone(), bytes.clone())?; true } catch { _ => false }
+    if done {
+        return true
+    }
+    if !windows {
+        return false
+    }
+    let aside = "${dest}.old"
+    let moved = try { std.sys.Fs.rename(dest.clone(), aside.clone())?; true } catch { _ => false }
+    if !moved {
+        return false
+    }
+    let wrote = try { std.sys.Fs.write(dest.clone(), bytes)?; true } catch { _ => false }
+    if wrote {
+        try { std.sys.Fs.remove(aside.clone())? } catch { _ => {} }
+        return true
+    }
+    try { std.sys.Fs.rename(aside.clone(), dest.clone())? } catch { _ => {} }
+    false
+}
+
+fn cmd_update(check_only: bool) -> u64 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let platform = match detect_platform() {
+        .Ok(p) => p,
+        .Err(msg) => { outln("FAIL update: ${msg}")?; return 3u64 }
+    }
+    let curl_names: Vec<str> = Vec.new()
+    curl_names.push("curl".clone())
+    curl_names.push("curl.exe".clone())
+    let curl = match find_on_path(curl_names) {
+        .Some(c) => c,
+        .None => { outln("FAIL update: curl not found on PATH; install curl or re-run the Setup section in SKILL.md")?; return 3u64 }
+    }
+    let tar_names: Vec<str> = Vec.new()
+    tar_names.push("tar".clone())
+    tar_names.push("tar.exe".clone())
+    let tar = match find_on_path(tar_names) {
+        .Some(c) => c,
+        .None => { outln("FAIL update: tar not found on PATH; re-run the Setup section in SKILL.md")?; return 3u64 }
+    }
+    let base = match std.sys.Env.var("TMPDIR") {
+        .Some(v) => {
+            if v.is_empty() { "/tmp".clone() } else { v }
+        }
+        .None => match std.sys.Env.var("TEMP") {
+            .Some(v) => {
+                if v.is_empty() { "/tmp".clone() } else { v }
+            }
+            .None => "/tmp".clone(),
+        },
+    }
+    let tmpdir = std.path.join(base, "pagola-update")
+    std.sys.Fs.make_dir_all(tmpdir.clone())?
+    let json_path = std.path.join(tmpdir.clone(), "latest.json")
+    if !download_file(curl.clone(), "https://api.github.com/repos/maulanashalihin/pagola-pdf/releases/latest".clone(), json_path.clone()) {
+        outln("FAIL update: could not fetch the latest release from GitHub (network?)")?
+        return 3u64
+    }
+    let latest = match latest_version_from_file(json_path.clone()) {
+        .Some(v) => v,
+        .None => { outln("FAIL update: GitHub response has no tag_name")?; return 3u64 }
+    }
+    let cmp = compare_versions(VERSION.clone(), latest.clone())
+    outln("pagola ${VERSION} (latest ${latest}, platform ${platform})")?
+    if cmp >= 0i64 {
+        if cmp == 0i64 {
+            outln("already up to date")?
+        } else {
+            outln("this build is newer than the latest release; left unchanged")?
+        }
+        return 0u64
+    }
+    if check_only {
+        outln("update available: pagola ${latest} — run `pagola update` to install it")?
+        return 1u64
+    }
+    let asset = "pagola-pdf-${latest}-${platform}.tar.gz"
+    let rel = "https://github.com/maulanashalihin/pagola-pdf/releases/download/v${latest}"
+    let asset_path = std.path.join(tmpdir.clone(), asset.clone())
+    let sha_path = "${asset_path}.sha256"
+    if !download_file(curl.clone(), "${rel}/${asset}".clone(), asset_path.clone()) {
+        outln("FAIL update: download failed: ${rel}/${asset}")?
+        return 3u64
+    }
+    if !download_file(curl.clone(), "${rel}/${asset}.sha256".clone(), sha_path.clone()) {
+        outln("FAIL update: download failed: ${rel}/${asset}.sha256")?
+        return 3u64
+    }
+    let want_raw: Option<str> = try { Option.Some(std.sys.Fs.read_text(sha_path.clone())?) } catch { _ => Option.None }
+    let want = match want_raw { .Some(t) => lower_hex(first_token(t)), .None => "".clone() }
+    let got = match system_sha256(platform.clone(), asset_path.clone()) { .Some(h) => lower_hex(h), .None => "".clone() }
+    if want.is_empty() || got.is_empty() || want != got {
+        outln("FAIL update: checksum mismatch (want ${want}, got ${got}); nothing installed")?
+        return 4u64
+    }
+    outln("checksum OK: ${asset}")?
+    let targs: Vec<str> = Vec.new()
+    targs.push("-xzf".clone())
+    targs.push(asset_path.clone())
+    targs.push("-C".clone())
+    targs.push(tmpdir.clone())
+    match run_tool(tar.clone(), targs, 180u64) {
+        .Some(r) => {
+            if r.code != 0u64 {
+                outln("FAIL update: tar extraction failed")?
+                return 4u64
+            }
+        }
+        .None => { outln("FAIL update: tar could not be run")?; return 4u64 }
+    }
+    let payload = std.path.join(tmpdir.clone(), "pagola-pdf-${latest}-${platform}")
+    let new_bin_name = if is_windows() { "pagola.exe".clone() } else { "pagola".clone() }
+    let new_bin = std.path.join(payload.clone(), new_bin_name.clone())
+    if !path_exists(new_bin.clone()) {
+        outln("FAIL update: release tarball has no ${new_bin_name} for ${platform}")?
+        return 4u64
+    }
+    let home = home_dir()
+    if home.is_empty() {
+        outln("FAIL update: HOME/USERPROFILE is not set; cannot locate the installed share")?
+        return 3u64
+    }
+    let share = std.path.join(std.path.join(std.path.join(home, ".local"), "share"), "pagola")
+    if !install_share(payload.clone(), share.clone()) {
+        outln("FAIL update: could not install the share payload under ${share}")?
+        return 4u64
+    }
+    let dest = match self_path() {
+        .Some(p) => p,
+        .None => {
+            outln("FAIL update: share payload updated under ${share}, but the running binary could not be located for replacement; install manually from ${rel}/${asset}")?
+            return 4u64
+        }
+    }
+    if !replace_binary(new_bin.clone(), dest.clone(), is_windows()) {
+        outln("FAIL update: share payload updated, but replacing ${dest} failed; install manually from ${rel}/${asset}")?
+        return 4u64
+    }
+    try { std.sys.Fs.remove(asset_path.clone())? } catch { _ => {} }
+    try { std.sys.Fs.remove(sha_path.clone())? } catch { _ => {} }
+    try { std.sys.Fs.remove(json_path.clone())? } catch { _ => {} }
+    outln("updated pagola ${VERSION} → ${latest}: ${dest} (+ share ${share})")?
+    outln("note: run `pagola doctor`; if it reports an engine problem, re-run the Setup section in SKILL.md to update blood-browser")?
+    0u64
+}
+
 fn find_engine_result(explicit: str) -> Result<str, str> needs { std.sys.Env, std.sys.Fs } {
     try { .Ok(find_engine(explicit)?) } catch {
         CliFail.Message { text, code: _ } => .Err(text),
@@ -1119,6 +1608,19 @@ fn run_cli(argv: Vec<str>) -> u64 needs { std.sys.Env, std.sys.Fs, std.sys.Proce
             }
         }
         return cmd_doctor(engine)?
+    }
+    if first == "update" {
+        let check_only: bool = false
+        let i: u64 = 1u64
+        while i < argv.len() {
+            if argv[i] == "--check" {
+                check_only = true
+            } else {
+                fail .Message { text: "unrecognized argument: ${argv[i]} (usage: pagola update [--check])", code: 2u64 }
+            }
+            i = i + 1u64
+        }
+        return cmd_update(check_only)?
     }
     if first == "templates" {
         return cmd_templates()?
