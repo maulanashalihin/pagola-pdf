@@ -5,6 +5,7 @@
 **Music:** "Your Breath" — Eugenio Mininni (Mixkit track 634, Mixkit Stock Music Free License); 50 s cut from 0.44 s of the source, fade in 0.12 s, fade out `st=45.6 d=4.3`, pre-gain −9.8 dB, ducked 5 dB under the voiceover.
 **Mix:** voiceover normalised to −17.1 LUFS (`alimiter` −4.5 dBFS), final mix **−16.0 LUFS**, peak **−1.8 dBFS** (AAC stereo 48 kHz).
 **Graphics:** Arteria — `scene.json` in this folder; 14 template cards + freeform card baked from `gallery/*.png`.
+**Thumbnail frame:** `pagola-intro.mp4` prepends one frame (1/30 s) of `brand/library.png` (= `video/pagola-intro-thumbnail.png`) before the film so WhatsApp/X link and video previews show the template library; audio is delayed by the same frame (50.03 s total).
 
 ## Narration and timing
 

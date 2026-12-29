@@ -1,6 +1,7 @@
 # Pagola intro video
 
-**Final render:** [`pagola-intro.mp4`](pagola-intro.mp4) — 50.0 s, 1920×1080, 30 fps, H.264 + AAC stereo 48 kHz, 4.1 MB (faststart).
+**Final render:** [`pagola-intro.mp4`](pagola-intro.mp4) — 50.03 s (50.0 s film + one 1/30 s thumbnail frame at the start), 1920×1080, 30 fps, H.264 + AAC stereo 48 kHz, 4.1 MB (faststart).
+**Thumbnail:** [`pagola-intro-thumbnail.png`](pagola-intro-thumbnail.png) — same as [`brand/library.png`](../brand/library.png) (1920×1080), used as frame 0 of the MP4 so WhatsApp/X previews show the template library instead of an empty frame.
 **Posters:** [`pagola-intro-poster.png`](pagola-intro-poster.png) (library wall, frame at 18.4 s) and [`pagola-intro-poster-compare.png`](pagola-intro-poster-compare.png) (scene 3, frame at 24.6 s).
 **Source:** [`intro/timeline.json`](intro/timeline.json) (scene timings + ElevenLabs word alignments), [`intro/build_scene.py`](intro/build_scene.py) → [`intro/scene.json`](intro/scene.json) (Arteria scene), [`intro/build_cards.py`](intro/build_cards.py) → `intro/cards/` (cards baked from `gallery/` plus the hand-built `freeform.png`), [`intro/script.md`](intro/script.md) (script, voice + word timings, mix), `intro/vo/` (raw ElevenLabs clips), `intro/audio/voiceover.mp3` and `intro/audio/soundtrack.mp3` (mixed bed).
 
@@ -33,12 +34,18 @@ python3 intro/build_cards.py                 # re-bake the template cards from g
 python3 intro/build_scene.py                 # timeline.json -> scene.json
 cd intro
 arteria check scene.json                     # 1920x1080, 30 fps, 6 scenes, 50.00 s, 1500 frames, 0 warnings
-arteria render scene.json -o /tmp/pagola-intro.mp4 --crf 18 --preset medium
-ffmpeg -y -i /tmp/pagola-intro.mp4 -c copy -movflags +faststart ../pagola-intro.mp4
-ffmpeg -y -ss 18.4 -i ../pagola-intro.mp4 -frames:v 1 ../pagola-intro-poster.png
-ffmpeg -y -ss 24.6 -i ../pagola-intro.mp4 -frames:v 1 ../pagola-intro-poster-compare.png
+arteria render scene.json -o /tmp/pagola-intro-raw.mp4 --crf 18 --preset medium
+# prepend 1 frame of brand/library.png as the share thumbnail (frame 0); audio shifts with it
+ffmpeg -y -loop 1 -framerate 30 -t 1 -i ../brand/library.png -i /tmp/pagola-intro-raw.mp4 \
+  -filter_complex "[0:v]trim=end_frame=1,setpts=PTS-STARTPTS,format=yuv420p[t];[1:v]setpts=PTS-STARTPTS[v1];[t][v1]concat=n=2:v=1:a=0[v];[1:a]adelay=33.333:all=1[a]" \
+  -map "[v]" -map "[a]" -r 30 -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart ../pagola-intro.mp4
+cp ../brand/library.png ../pagola-intro-thumbnail.png
+ffmpeg -y -ss 18.43 -i ../pagola-intro.mp4 -frames:v 1 ../pagola-intro-poster.png
+ffmpeg -y -ss 24.63 -i ../pagola-intro.mp4 -frames:v 1 ../pagola-intro-poster-compare.png
 ```
 
+Frame 0 of the delivered MP4 is one frame (1/30 s) of `brand/library.png`, prepended
+after the Arteria render (audio delayed by the same frame so sync is unchanged).
 The scene references `cards/*.png`, `gallery/*.png`, `audio/soundtrack.mp3`
 and `../../brand/logo-dark.png`. To regenerate the voiceover, see
 `intro/script.md`; the raw per-scene clips and word alignments drive the
